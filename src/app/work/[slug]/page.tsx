@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { caseStudies } from "@/content/case-studies";
+import { StackChip } from "@/components/StackChip";
 
 export function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.slug }));
@@ -44,12 +45,7 @@ export default async function CaseStudyPage({
         </p>
         <ul className="mt-4 flex flex-wrap gap-2">
           {metadata.stack.map((tag) => (
-            <li
-              key={tag}
-              className="rounded-full border border-slate/30 px-2.5 py-0.5 font-mono text-xs text-slate"
-            >
-              {tag}
-            </li>
+            <StackChip key={tag} label={tag} />
           ))}
         </ul>
       </header>

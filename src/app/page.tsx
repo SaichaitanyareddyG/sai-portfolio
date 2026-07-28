@@ -6,6 +6,7 @@ import { places } from "@/content/places";
 import { caseStudies } from "@/content/case-studies";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
 import { IstClock } from "@/components/IstClock";
+import { StackChip } from "@/components/StackChip";
 
 const EMAIL = "sai29chaitu@gmail.com";
 const NOTICE_PERIOD = "60 days";
@@ -87,12 +88,7 @@ export default function Home() {
                 {stop.stack.length > 0 && (
                   <ul className="mt-3 flex flex-wrap gap-2">
                     {stop.stack.map((tag) => (
-                      <li
-                        key={tag}
-                        className="rounded-full border border-slate/30 px-2.5 py-0.5 font-mono text-xs text-slate"
-                      >
-                        {tag}
-                      </li>
+                      <StackChip key={tag} label={tag} />
                     ))}
                   </ul>
                 )}
@@ -139,12 +135,7 @@ export default function Home() {
                 <h3 className="text-sm font-semibold">{group.label}</h3>
                 <ul className="mt-2 flex flex-wrap gap-2">
                   {group.tags.map((tag) => (
-                    <li
-                      key={tag}
-                      className="rounded-full border border-slate/30 px-2.5 py-0.5 font-mono text-xs text-slate"
-                    >
-                      {tag}
-                    </li>
+                    <StackChip key={tag} label={tag} />
                   ))}
                 </ul>
               </div>
