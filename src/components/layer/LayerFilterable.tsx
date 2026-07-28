@@ -2,6 +2,7 @@
 
 import { layers } from "@/content/layers";
 import { useLayerFilter } from "./LayerFilterContext";
+import { useHoverTag } from "@/lib/useHoverTag";
 
 export function LayerFilterable({
   tags,
@@ -11,8 +12,12 @@ export function LayerFilterable({
   children: React.ReactNode;
 }) {
   const { active } = useLayerFilter();
+  const { hoveredTag } = useHoverTag();
   const layer = active === "all" ? null : layers.find((l) => l.id === active);
-  const matches = !layer || tags.some((t) => layer.tags.includes(t));
+
+  // A hovered tech chip takes precedence over the active layer filter — it's a
+  // momentary emphasis, not a change of filter state.
+  const matches = hoveredTag ? tags.includes(hoveredTag) : !layer || tags.some((t) => layer.tags.includes(t));
 
   return (
     <div

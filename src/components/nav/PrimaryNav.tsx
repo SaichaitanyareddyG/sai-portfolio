@@ -48,7 +48,7 @@ export function PrimaryNav() {
           the header would make it a containing block for the mobile sheet's
           `fixed inset-0` overlay, clipping it to the header's own height. */}
       <div className="absolute inset-0 -z-10 bg-paper/85 backdrop-blur" />
-      <div className="mx-auto flex h-full max-w-5xl items-center justify-between px-6">
+      <div className="mx-auto flex h-full max-w-275 items-center justify-between px-6 lg:px-16">
         <Link
           href="/#top"
           className="rounded font-mono text-sm font-semibold tracking-wide focus-visible:outline focus-visible:outline-2 focus-visible:outline-instrument"

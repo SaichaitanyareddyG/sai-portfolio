@@ -10,6 +10,8 @@
 
   --background: var(--color-paper);
   --foreground: var(--color-graphite);
+  --grid-line: rgba(28, 29, 31, 0.04);
+  --grid-line-coarse: rgba(28, 29, 31, 0.02);
 }
 
 @theme inline {
@@ -30,12 +32,31 @@
     --color-graphite: #ededec;
     --background: var(--color-paper);
     --foreground: var(--color-graphite);
+    --grid-line: rgba(255, 255, 255, 0.03);
+    --grid-line-coarse: rgba(255, 255, 255, 0.015);
   }
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
   line-height: 1.65;
+
+  /* Instrument grid: register as texture, not pattern — 3-5% max opacity,
+     baked into the line colours above rather than a separate opacity so it
+     can't accidentally get stronger. Vignette fades it toward the edges. */
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% 30%, transparent 55%, var(--background) 100%),
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-line-coarse) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line-coarse) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    32px 32px,
+    32px 32px,
+    128px 128px,
+    128px 128px;
+  background-attachment: fixed;
 }

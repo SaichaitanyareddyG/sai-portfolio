@@ -28,7 +28,7 @@ export function LayerChips() {
       <div
         role="group"
         aria-label="Filter by stack layer"
-        className="mx-auto flex max-w-5xl items-center gap-2 overflow-x-auto whitespace-nowrap px-6 py-3 [-webkit-overflow-scrolling:touch]"
+        className="mx-auto flex max-w-275 items-center gap-2 overflow-x-auto whitespace-nowrap px-6 py-3 lg:px-16 [-webkit-overflow-scrolling:touch]"
       >
         <span className="mr-1 shrink-0 font-mono text-[11px] uppercase tracking-[0.08em] text-slate">
           View by layer
