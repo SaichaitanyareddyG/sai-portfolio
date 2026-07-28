@@ -3,6 +3,8 @@
 import { useMemo, useRef, useState } from "react";
 import { useScroll, useSpring, useMotionValueEvent, type MotionValue } from "framer-motion";
 import { useReducedMotion } from "@/lib/useReducedMotion";
+import { useLayerFilter } from "@/components/layer/LayerFilterContext";
+import { layers } from "@/content/layers";
 import type { JourneyStop } from "@/content/journey";
 
 const SECTION_LABELS: Record<string, string> = {
@@ -91,11 +93,18 @@ export function HudReadout({
 
   const sectionLabel = SECTION_LABELS[section] ?? "—";
 
+  const { active } = useLayerFilter();
+  const layerLabel =
+    active === "all" ? "ALL" : (layers.find((l) => l.id === active)?.label.toUpperCase() ?? "ALL");
+
+  // LAYER ties the HUD to the layer nav (spec-navigation.md) as one instrument.
+  // Desktop/tablet only — mobile is already at its two-field limit at 380px.
   const fields = [
     { label: "Section", value: sectionLabel },
     { label: "Year", value: String(displayYear) },
     { label: "Exp", value: displayExp },
     { label: "Scroll", value: `${scrollPct}%` },
+    { label: "Layer", value: layerLabel },
   ];
 
   return (
