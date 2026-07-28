@@ -1,0 +1,61 @@
+export const metadata = {
+  title: "Real-time aircraft telemetry",
+  org: "Boeing India",
+  dates: "Jan 2023 – Dec 2025",
+  stack: [
+    "React",
+    "TypeScript",
+    "WebSockets",
+    "Cesium.js",
+    "Apache ECharts",
+    "Electron",
+    "Redux",
+    "React Query",
+    "Playwright",
+    "TestCafe",
+    "Docker",
+    "CI/CD",
+  ],
+};
+
+*[Programme and aircraft redacted throughout.]*
+
+For three years I worked on the software behind live aircraft telemetry —
+dashboards that operators and engineers relied on to watch aircraft systems in
+real time, not after the fact. The core problem was always the same shape: data
+arriving over WebSockets faster than a browser wants to render it, and a
+requirement that the UI never fall behind or lock up while it tried.
+
+The dashboards were built in React and TypeScript, consuming continuous
+telemetry streams and re-rendering charts, tables and status indicators as
+values changed. Getting this right meant treating render performance as a
+first-class concern rather than an afterthought — batching updates, memoising
+aggressively, and being deliberate about what actually needed to re-paint on
+every tick versus what could be sampled or throttled. That work took UI
+responsiveness up by 35%.
+
+Alongside the real-time work, I led the migration of a set of legacy Electron
+desktop applications onto the same modern React and TypeScript web
+architecture. These were older internal tools, native-feeling but expensive to
+maintain and slow to start. Rebuilding them as web applications — sharing
+components, build tooling and conventions with the rest of the platform — cut
+load times by 40% and meant one architecture to reason about instead of two.
+
+A parallel thread was 3D and geospatial visualisation: mission and asset
+visualisation in Cesium.js, layered with complex data visualisation in Apache
+ECharts for the more analytical views. This wasn't a side experiment — it was
+profiled and shipped in production, which meant the usual 3D-in-the-browser
+tradeoffs (frame budget, memory, what to cull) had to be solved for real
+hardware and real operators, not a demo.
+
+The part of this work I'm proudest of is less visible: a set of internal
+reusable components — a structured logger, a watch table for live data, and a
+session recorder — that I published as versioned internal NPM packages so other
+teams building similar telemetry surfaces didn't have to solve the same
+problems twice. I also built out end-to-end test suites in Playwright and
+TestCafe, because a dashboard that silently stops updating is worse than one
+that visibly crashes.
+
+**What's redacted:** the aircraft, the programme, and the client. **What's not:**
+the architecture, the constraints, and the reasoning behind the decisions above
+— that's the part that's actually mine to share.

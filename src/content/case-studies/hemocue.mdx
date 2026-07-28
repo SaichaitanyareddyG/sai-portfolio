@@ -1,0 +1,54 @@
+export const metadata = {
+  title: "Anemia screening at population scale",
+  org: "Danaher — HemoCue",
+  dates: "Dec 2025 – Present",
+  stack: [
+    "Java",
+    "Spring Boot",
+    "PostgreSQL",
+    "React",
+    "TypeScript",
+    "AWS Cognito",
+    "AWS Lambda",
+    "CloudWatch",
+    "RBAC",
+  ],
+};
+
+*[Customer names, deployment details and API endpoints redacted throughout.]*
+
+"Health platform" undersells what this system actually does, so it's worth
+starting with the problem. Anemia screening in the field — in villages and
+remote clinics, often far from a lab — is done with a point-of-care device that
+gives a hemoglobin reading in a couple of minutes. On its own, one reading is
+just a number. The interesting problem is what happens after: turning
+thousands of individual screenings, taken by field health workers with
+inconsistent connectivity, into regional trends that program managers at
+government and enterprise health programs can actually act on — where anemia
+rates are rising, which regions need follow-up, where an intervention is
+working.
+
+I build the platform that does that turning. The backend is Java and Spring
+Boot REST APIs over PostgreSQL, and a meaningful part of the work has been
+making sure the right people see the right data: AWS Cognito for
+authentication, JWT for session handling, and a four-tier role-access model
+that's what actually makes the platform multi-tenant. HemoCue admins
+provision customer admins for each enterprise or government customer; those
+customer admins in turn create the program managers and operators within
+their own organisation. Each tier gets a deliberately narrower view of the
+same underlying data than the one above it. Getting that hierarchy right
+matters more here than in most systems, because the data is patient health
+information at population scale, shared across multiple customer
+organisations on one platform.
+
+On the front end, I built the React and TypeScript portal program managers use
+day to day: filtered analytics views, chart-based visualisations of regional
+trends, and PDF and Excel export so the numbers can leave the platform and go
+into a report or a meeting. As the dataset grew, dashboard queries started
+showing their age, so I went back through the schema and indexing strategy for
+the most-hit endpoints — that work cut dashboard query latency by 30%.
+
+**What's redacted:** which customers and regions are live, and the specific API
+surface. **What's not:** the four-tier access-control model, the schema and
+indexing work, and why a screening number is only useful once it becomes a
+trend.

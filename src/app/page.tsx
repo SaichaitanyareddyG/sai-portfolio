@@ -1,65 +1,220 @@
-import Image from "next/image";
+import Link from "next/link";
+import { journey } from "@/content/journey";
+import { skills } from "@/content/skills";
+import { projects } from "@/content/projects";
+import { places } from "@/content/places";
+import { caseStudies } from "@/content/case-studies";
+import { CopyEmailButton } from "@/components/CopyEmailButton";
+import { IstClock } from "@/components/IstClock";
+
+const EMAIL = "sai29chaitu@gmail.com";
+const NOTICE_PERIOD = "60 days";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      <header className="mx-auto w-full max-w-3xl px-6 pt-24 pb-16">
+        <p className="font-mono text-sm text-signal">Available for full-stack &amp; backend roles</p>
+        <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
+          Sai Chaitanya Reddy Ganugapenta
+        </h1>
+        <p className="mt-4 max-w-xl text-lg text-slate">
+          Full-stack engineer building real-time systems and the data under them.
+          Based in Bangalore.
+        </p>
+        <nav className="mt-8 flex gap-6 font-mono text-sm">
+          <Link href="#work" className="text-instrument hover:underline">
+            Selected work
+          </Link>
+          <Link href="#contact" className="text-instrument hover:underline">
+            Contact
+          </Link>
+        </nav>
+      </header>
+
+      <main className="mx-auto w-full max-w-3xl flex-1 px-6">
+        <section id="about" aria-labelledby="about-heading" className="border-t border-slate/20 py-16">
+          <h2 id="about-heading" className="font-mono text-sm text-slate">
+            About
+          </h2>
+          <div className="mt-4 max-w-2xl space-y-4 text-base leading-relaxed">
+            <p>I build full-stack systems where data has to move fast and be correct.</p>
+            <p>
+              Right now I&rsquo;m at Danaher, on HemoCue&rsquo;s healthcare data platform. Field
+              health workers screen for anemia in villages and remote clinics, and their
+              results have to come back to program managers as regional trends they can act
+              on. That&rsquo;s Java and Spring Boot services, a React portal, and a lot of care
+              about who is allowed to see whose patient data.
+            </p>
+            <p>
+              Before that I spent three years at Boeing on aircraft telemetry — React and
+              TypeScript over WebSockets, 3D mission visualisation in Cesium.js, and the
+              unglamorous work of keeping a dashboard responsive when data arrives faster
+              than a browser wants to render it.
+            </p>
+            <p>
+              In my own time I contribute to Healthyr, an open-source health platform, where
+              I built a voice agent that lets people book appointments and set medication
+              reminders by speaking instead of tapping through screens.
+            </p>
+            <p>
+              I&rsquo;m strongest in Java and Spring Boot on the backend, React and TypeScript
+              on the front, and PostgreSQL when queries stop being fast enough.
+            </p>
+          </div>
+        </section>
+
+        <section id="journey" aria-labelledby="journey-heading" className="border-t border-slate/20 py-16">
+          <h2 id="journey-heading" className="font-mono text-sm text-slate">
+            Journey
+          </h2>
+          <ol className="mt-6 space-y-10">
+            {journey.map((stop) => (
+              <li key={stop.id} className="border-l-2 border-slate/30 pl-6">
+                {stop.relocation && (
+                  <p className="mb-1 font-mono text-xs text-signal">↳ relocation</p>
+                )}
+                <p className="font-mono text-xs text-slate">{stop.dates}</p>
+                <h3 className="mt-1 text-lg font-semibold">{stop.org}</h3>
+                <p className="text-sm text-slate">
+                  {stop.role} · {stop.location}
+                </p>
+                <ul className="mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed">
+                  {stop.bullets.map((bullet, i) => (
+                    <li key={i}>{bullet}</li>
+                  ))}
+                </ul>
+                {stop.stack.length > 0 && (
+                  <ul className="mt-3 flex flex-wrap gap-2">
+                    {stop.stack.map((tag) => (
+                      <li
+                        key={tag}
+                        className="rounded-full border border-slate/30 px-2.5 py-0.5 font-mono text-xs text-slate"
+                      >
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {stop.caseStudySlug && (
+                  <Link
+                    href={`/work/${stop.caseStudySlug}`}
+                    className="mt-3 inline-block font-mono text-sm text-instrument hover:underline"
+                  >
+                    Read the case study →
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section id="work" aria-labelledby="work-heading" className="border-t border-slate/20 py-16">
+          <h2 id="work-heading" className="font-mono text-sm text-slate">
+            Selected work
+          </h2>
+          <ul className="mt-6 space-y-6">
+            {caseStudies.map((cs) => (
+              <li key={cs.slug}>
+                <Link href={`/work/${cs.slug}`} className="group block">
+                  <h3 className="text-lg font-semibold group-hover:text-instrument">
+                    {cs.title}
+                  </h3>
+                  <p className="font-mono text-xs text-slate">
+                    {cs.org} · {cs.dates}
+                  </p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="skills" aria-labelledby="skills-heading" className="border-t border-slate/20 py-16">
+          <h2 id="skills-heading" className="font-mono text-sm text-slate">
+            Skills
+          </h2>
+          <div className="mt-6 grid gap-8 sm:grid-cols-2">
+            {skills.map((group) => (
+              <div key={group.id}>
+                <h3 className="text-sm font-semibold">{group.label}</h3>
+                <ul className="mt-2 flex flex-wrap gap-2">
+                  {group.tags.map((tag) => (
+                    <li
+                      key={tag}
+                      className="rounded-full border border-slate/30 px-2.5 py-0.5 font-mono text-xs text-slate"
+                    >
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="projects" aria-labelledby="projects-heading" className="border-t border-slate/20 py-16">
+          <h2 id="projects-heading" className="font-mono text-sm text-slate">
+            Projects
+          </h2>
+          {projects.length === 0 ? (
+            <p className="mt-4 text-sm text-slate">More soon.</p>
+          ) : (
+            <ul className="mt-6 space-y-6">
+              {projects.map((project) => (
+                <li key={project.name}>
+                  <h3 className="text-lg font-semibold">{project.name}</h3>
+                  <p className="mt-1 text-sm">{project.description}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        <section id="places" aria-labelledby="places-heading" className="border-t border-slate/20 py-16">
+          <h2 id="places-heading" className="font-mono text-sm text-slate">
+            Places
+          </h2>
+          {places.length === 0 ? (
+            <p className="mt-4 text-sm text-slate">More soon.</p>
+          ) : (
+            <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
+              {places.map((place) => (
+                <li key={place.name} className="text-sm">
+                  {place.name} — {place.year}
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        <section id="contact" aria-labelledby="contact-heading" className="border-t border-slate/20 py-16">
+          <h2 id="contact-heading" className="font-mono text-sm text-slate">
+            Contact
+          </h2>
+          <p className="mt-4 max-w-xl text-base">
+            Open to full-stack and backend roles. Based in Bangalore. Notice period:{" "}
+            {NOTICE_PERIOD}.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+          <div className="mt-6 flex items-center gap-3 font-mono text-sm">
+            <a href={`mailto:${EMAIL}`} className="text-instrument hover:underline">
+              {EMAIL}
+            </a>
+            <CopyEmailButton email={EMAIL} />
+          </div>
+          <div className="mt-4 flex gap-6 font-mono text-sm">
+            <Link href="/resume" className="text-instrument hover:underline">
+              View résumé →
+            </Link>
+          </div>
+          <div className="mt-6">
+            <IstClock />
+          </div>
+        </section>
       </main>
-    </div>
+
+      <footer className="mx-auto w-full max-w-3xl px-6 py-10 text-center font-mono text-xs text-slate">
+        Sai Chaitanya Reddy Ganugapenta
+      </footer>
+    </>
   );
 }
