@@ -9,7 +9,7 @@ export default function ResumePage() {
       <h1 className="mt-8 text-2xl font-semibold">Résumé</h1>
       <p className="mt-4 text-base text-slate">
         Rendered résumé and PDF download coming soon. In the meantime, email{" "}
-        <a href="mailto:sai29chaitu@gmail.com" className="text-instrument hover:underline">
+        <a href="mailto:sai29chaitu@gmail.com" className="text-instrument link-wipe">
           sai29chaitu@gmail.com
         </a>{" "}
         for a copy.

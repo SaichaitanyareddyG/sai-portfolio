@@ -2,7 +2,9 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { useActiveSection } from "@/lib/useActiveSection";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 const NAV_ITEMS = [
   { id: "about", label: "About" },
@@ -78,12 +80,15 @@ export function PrimaryNav() {
         </ul>
 
         <div className="flex items-center gap-3">
-          <a
+          <ThemeToggle />
+
+          <motion.a
             href="/resume"
+            whileTap={{ scale: 0.97 }}
             className="rounded-full bg-signal px-4 py-1.5 font-mono text-xs uppercase tracking-[0.08em] text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
           >
             Résumé →
-          </a>
+          </motion.a>
 
           <details ref={detailsRef} className="group relative lg:hidden">
             <summary

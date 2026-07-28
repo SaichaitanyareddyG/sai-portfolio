@@ -2,7 +2,8 @@
 
 import { useRef } from "react";
 import Link from "next/link";
-import { useScroll, useSpring } from "framer-motion";
+import { useScroll, useSpring, motion } from "framer-motion";
+import { revealVariants, revealViewport, staggerContainer, staggerItem } from "@/lib/motion";
 import type { JourneyStop } from "@/content/journey";
 import type { SkillGroup } from "@/content/skills";
 import type { Project } from "@/content/projects";
@@ -16,7 +17,7 @@ import { LayerFilterable } from "@/components/layer/LayerFilterable";
 import { WaveformSpine } from "@/components/WaveformSpine";
 import { HudReadout } from "@/components/HudReadout";
 import { TechStackSection } from "@/components/TechStackSection";
-import { ArchitectureTrace } from "@/components/ArchitectureTrace";
+import { ArchitectureTraceWrapper } from "@/components/ArchitectureTraceWrapper";
 import { SectionShell } from "@/components/SectionShell";
 import { useActiveSection } from "@/lib/useActiveSection";
 
@@ -75,10 +76,10 @@ export function HomeClient({
           Based in Bangalore.
         </p>
         <nav className="mt-8 flex gap-6 font-mono text-sm">
-          <Link href="#work" className="text-instrument hover:underline">
+          <Link href="#work" className="text-instrument link-wipe">
             Selected work
           </Link>
-          <Link href="#contact" className="text-instrument hover:underline">
+          <Link href="#contact" className="text-instrument link-wipe">
             Contact
           </Link>
         </nav>
@@ -96,7 +97,13 @@ export function HomeClient({
             <h2 id="about-heading" className="font-mono text-sm text-slate">
               About
             </h2>
-            <div className="mt-3 max-w-[68ch] space-y-4 text-base leading-relaxed lg:mt-0">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={revealViewport}
+              variants={revealVariants}
+              className="mt-3 max-w-[68ch] space-y-4 text-base leading-relaxed lg:mt-0"
+            >
               <p>I build full-stack systems where data has to move fast and be correct.</p>
               <p>
                 Right now I&rsquo;m at Danaher, on HemoCue&rsquo;s healthcare data platform. Field
@@ -120,7 +127,7 @@ export function HomeClient({
                 I&rsquo;m strongest in Java and Spring Boot on the backend, React and TypeScript
                 on the front, and PostgreSQL when queries stop being fast enough.
               </p>
-            </div>
+            </motion.div>
           </section>
 
           <section
@@ -142,13 +149,20 @@ export function HomeClient({
                 }))}
                 progress={journeyProgress}
               />
-              <ol className="space-y-12 pl-16">
+              <motion.ol
+                initial="hidden"
+                whileInView="visible"
+                viewport={revealViewport}
+                variants={staggerContainer(70)}
+                className="space-y-12 pl-16"
+              >
                 {journey.map((stop, i) => (
-                  <li
+                  <motion.li
                     key={stop.id}
                     ref={(el) => {
                       journeyItemRefs.current[i] = el;
                     }}
+                    variants={staggerItem}
                     className="pl-2 lg:grid lg:grid-cols-[200px_1fr] lg:gap-16"
                   >
                     <div className="mb-2 lg:mb-0">
@@ -178,22 +192,28 @@ export function HomeClient({
                       {stop.caseStudySlug && (
                         <Link
                           href={`/work/${stop.caseStudySlug}`}
-                          className="mt-3 inline-block font-mono text-sm text-instrument hover:underline"
+                          className="mt-3 inline-block font-mono text-sm text-instrument link-wipe"
                         >
                           Read the case study →
                         </Link>
                       )}
                     </LayerFilterable>
-                  </li>
+                  </motion.li>
                 ))}
-              </ol>
+              </motion.ol>
             </div>
           </section>
 
           <SectionShell id="work" label="Selected work">
-            <ul className="space-y-12">
+            <motion.ul
+              initial="hidden"
+              whileInView="visible"
+              viewport={revealViewport}
+              variants={staggerContainer(70)}
+              className="space-y-12"
+            >
               {caseStudies.map((cs) => (
-                <li key={cs.slug}>
+                <motion.li key={cs.slug} variants={staggerItem}>
                   <LayerFilterable tags={cs.stack}>
                     <Link href={`/work/${cs.slug}`} className="group block">
                       <h3 className="text-lg font-semibold group-hover:text-instrument">
@@ -204,11 +224,11 @@ export function HomeClient({
                       </p>
                     </Link>
                   </LayerFilterable>
-                </li>
+                </motion.li>
               ))}
-            </ul>
+            </motion.ul>
 
-            <ArchitectureTrace />
+            <ArchitectureTraceWrapper />
           </SectionShell>
 
           <SectionShell id="skills" label="Skills">
@@ -219,14 +239,20 @@ export function HomeClient({
             {projects.length === 0 ? (
               <p className="text-sm text-slate">More soon.</p>
             ) : (
-              <ul className="space-y-12">
+              <motion.ul
+                initial="hidden"
+                whileInView="visible"
+                viewport={revealViewport}
+                variants={staggerContainer(70)}
+                className="space-y-12"
+              >
                 {projects.map((project) => (
-                  <li key={project.name}>
+                  <motion.li key={project.name} variants={staggerItem}>
                     <h3 className="text-lg font-semibold">{project.name}</h3>
                     <p className="mt-1 text-sm">{project.description}</p>
-                  </li>
+                  </motion.li>
                 ))}
-              </ul>
+              </motion.ul>
             )}
           </SectionShell>
 
@@ -254,26 +280,32 @@ export function HomeClient({
         <h2 id="contact-heading" className="font-mono text-sm text-slate">
           Contact
         </h2>
-        <div className="mt-3 max-w-[68ch] lg:mt-0">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={revealViewport}
+          variants={revealVariants}
+          className="mt-3 max-w-[68ch] lg:mt-0"
+        >
           <p className="text-base">
             Open to full-stack and backend roles. Based in Bangalore. Notice period:{" "}
             {noticePeriod}.
           </p>
           <div className="mt-6 flex items-center gap-3 font-mono text-sm">
-            <a href={`mailto:${email}`} className="text-instrument hover:underline">
+            <a href={`mailto:${email}`} className="text-instrument link-wipe">
               {email}
             </a>
             <CopyEmailButton email={email} />
           </div>
           <div className="mt-4 flex gap-6 font-mono text-sm">
-            <Link href="/resume" className="text-instrument hover:underline">
+            <Link href="/resume" className="text-instrument link-wipe">
               View résumé →
             </Link>
           </div>
           <div className="mt-6">
             <IstClock />
           </div>
-        </div>
+        </motion.div>
       </section>
 
       <footer className="mx-auto w-full max-w-275 px-6 py-10 text-center font-mono text-xs text-slate lg:px-16">

@@ -1,8 +1,37 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* Dark ink is now the primary mode (spec-visual-direction-v2.md, supersedes
+   §3 of the original build plan). Light is an explicit, manual toggle —
+   see ThemeToggle — not an OS-preference fallback. */
 :root {
+  --color-paper: #0a0e1a; /* ground */
+  --color-surface: #121829; /* raised cards */
+  --color-graphite: #e8eaf0; /* text */
+  --color-slate: #8a93a8; /* text-dim */
+  --color-instrument: #5ac8e8;
+  --color-signal: #f0924a;
+
+  --background: var(--color-paper);
+  --foreground: var(--color-graphite);
+  --grid-line: rgba(232, 234, 240, 0.035);
+  --grid-line-coarse: rgba(232, 234, 240, 0.018);
+
+  /* Layer taxonomy — same S/~65 L/~65 band across all five so hue is the
+     only variable, the way categorical dataviz palettes work. */
+  --layer-frontend: #38bdf8;
+  --layer-backend: #a78bfa;
+  --layer-data: #fbbf24;
+  --layer-infra: #34d399;
+  --layer-realtime: #fb7185;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+:root[data-theme="light"] {
   --color-paper: #fbfbf9;
+  --color-surface: #f2f1ed;
   --color-graphite: #1c1d1f;
   --color-slate: #6b7075;
   --color-instrument: #1f5f7a;
@@ -18,23 +47,18 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-paper: var(--color-paper);
+  --color-surface: var(--color-surface);
   --color-graphite: var(--color-graphite);
   --color-slate: var(--color-slate);
   --color-instrument: var(--color-instrument);
   --color-signal: var(--color-signal);
+  --color-layer-frontend: var(--layer-frontend);
+  --color-layer-backend: var(--layer-backend);
+  --color-layer-data: var(--layer-data);
+  --color-layer-infra: var(--layer-infra);
+  --color-layer-realtime: var(--layer-realtime);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-paper: #17181a;
-    --color-graphite: #ededec;
-    --background: var(--color-paper);
-    --foreground: var(--color-graphite);
-    --grid-line: rgba(255, 255, 255, 0.03);
-    --grid-line-coarse: rgba(255, 255, 255, 0.015);
-  }
 }
 
 body {
@@ -59,4 +83,40 @@ body {
     128px 128px,
     128px 128px;
   background-attachment: fixed;
+  transition:
+    background-color 300ms var(--ease-in-out),
+    color 300ms var(--ease-in-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition: none;
+  }
+}
+
+/* Underline wipes in left-to-right instead of snapping on, 200ms. */
+.link-wipe {
+  position: relative;
+  text-decoration: none;
+}
+.link-wipe::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms var(--ease-out);
+}
+.link-wipe:hover::after,
+.link-wipe:focus-visible::after {
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .link-wipe::after {
+    transition: none;
+  }
 }

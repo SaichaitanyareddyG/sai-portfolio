@@ -3,86 +3,29 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { layers } from "@/content/layers";
+import { TRACE_NODES, NODE_TIMES, TRACE_DESCRIPTION } from "@/content/architecture-trace";
 import { useLayerFilter } from "@/components/layer/LayerFilterContext";
 import { useReducedMotion } from "@/lib/useReducedMotion";
+import { LAYER_HUES } from "@/lib/layer-colors";
 
-type Node = {
-  id: string;
-  label: string;
-  x: number;
-  y: number;
-  layerId?: string;
-  blurb: string;
+// 2D layout only — same node order/data as the 3D scene, different coordinates.
+const POSITIONS: Record<string, { x: number; y: number }> = {
+  device: { x: 70, y: 50 },
+  sync: { x: 290, y: 50 },
+  cognito: { x: 490, y: 50 },
+  api: { x: 750, y: 50 },
+  dashboard: { x: 70, y: 210 },
+  portal: { x: 290, y: 210 },
+  rest: { x: 490, y: 210 },
+  db: { x: 760, y: 210 },
 };
 
-const NODES: Node[] = [
-  {
-    id: "device",
-    label: "Field device",
-    x: 70,
-    y: 50,
-    blurb: "Point-of-care hemoglobin reading, captured in the field.",
-  },
-  {
-    id: "sync",
-    label: "Sync endpoint",
-    x: 290,
-    y: 50,
-    layerId: "backend",
-    blurb: "Handles inconsistent connectivity from remote clinics — batches and retries.",
-  },
-  {
-    id: "cognito",
-    label: "Cognito",
-    x: 490,
-    y: 50,
-    layerId: "infra",
-    blurb: "Authenticates every request; the four-tier RBAC model starts here.",
-  },
-  {
-    id: "api",
-    label: "Spring Boot API",
-    x: 750,
-    y: 50,
-    layerId: "backend",
-    blurb: "REST APIs enforcing role-based access per tier.",
-  },
-  {
-    id: "dashboard",
-    label: "Dashboard",
-    x: 70,
-    y: 210,
-    layerId: "frontend",
-    blurb: "Program managers view regional anemia trends here.",
-  },
-  {
-    id: "portal",
-    label: "React portal",
-    x: 290,
-    y: 210,
-    layerId: "frontend",
-    blurb: "Filtered analytics, chart visualisations, PDF/Excel export.",
-  },
-  {
-    id: "rest",
-    label: "REST",
-    x: 490,
-    y: 210,
-    layerId: "backend",
-    blurb: "Same API surface, queried by the portal.",
-  },
-  {
-    id: "db",
-    label: "PostgreSQL (indexed)",
-    x: 760,
-    y: 210,
-    layerId: "data",
-    blurb: "Schema and indexing work cut dashboard query latency by 30%.",
-  },
-];
-
-const PATH_D =
+export const PATH_D =
   "M 70,50 L 290,50 L 490,50 L 750,50 L 750,130 L 70,130 L 70,210 L 290,210 L 490,210 L 760,210";
+
+function nodeColor(layerId: string) {
+  return LAYER_HUES[layerId] ?? "var(--color-slate)";
+}
 
 export function ArchitectureTrace() {
   const { active } = useLayerFilter();
@@ -102,8 +45,9 @@ export function ArchitectureTrace() {
     return () => observer.disconnect();
   }, []);
 
-  const hoveredNode = NODES.find((n) => n.id === hoveredId);
+  const hoveredNode = TRACE_NODES.find((n) => n.id === hoveredId);
   const paused = !inView || hoveredId !== null || reducedMotion;
+  const pulseColors = TRACE_NODES.map((n) => nodeColor(n.layerId));
 
   return (
     <div className="mt-12">
@@ -127,8 +71,11 @@ export function ArchitectureTrace() {
             ~120ms query
           </text>
 
-          {NODES.map((node) => {
+          {TRACE_NODES.map((node) => {
+            const pos = POSITIONS[node.id];
+            const hue = nodeColor(node.layerId);
             const highlighted = hoveredId === node.id || (!!activeLayer && node.layerId === activeLayer.id);
+            const dimmed = !!activeLayer && node.layerId !== activeLayer.id && hoveredId !== node.id;
             return (
               <g
                 key={node.id}
@@ -137,24 +84,24 @@ export function ArchitectureTrace() {
                 style={{ cursor: "default" }}
               >
                 <rect
-                  x={node.x - 78}
-                  y={node.y - 20}
+                  x={pos.x - 78}
+                  y={pos.y - 20}
                   width={156}
                   height={40}
                   rx={8}
-                  fill="var(--color-paper)"
-                  stroke={highlighted ? "var(--color-instrument)" : "var(--color-slate)"}
+                  fill="var(--color-surface)"
+                  stroke={hue}
                   strokeWidth={highlighted ? 2 : 1.25}
-                  opacity={activeLayer && !highlighted ? 0.35 : 1}
+                  opacity={dimmed ? 0.35 : highlighted ? 1 : 0.8}
                 />
                 <text
-                  x={node.x}
-                  y={node.y + 4}
+                  x={pos.x}
+                  y={pos.y + 4}
                   textAnchor="middle"
                   fontSize={12}
                   className="font-mono"
-                  fill={highlighted ? "var(--color-instrument)" : "var(--color-graphite)"}
-                  opacity={activeLayer && !highlighted ? 0.5 : 1}
+                  fill={hue}
+                  opacity={dimmed ? 0.5 : 1}
                 >
                   {node.label}
                 </text>
@@ -166,10 +113,17 @@ export function ArchitectureTrace() {
         {!reducedMotion && (
           <motion.div
             aria-hidden="true"
-            className="absolute top-0 left-0 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-signal"
+            className="absolute top-0 left-0 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full"
             style={{ offsetPath: `path('${PATH_D}')`, offsetRotate: "0deg" }}
-            animate={paused ? undefined : { offsetDistance: ["0%", "100%"] }}
-            transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
+            animate={
+              paused
+                ? undefined
+                : { offsetDistance: ["0%", "100%"], backgroundColor: pulseColors }
+            }
+            transition={{
+              offsetDistance: { duration: 4, repeat: Infinity, ease: "linear" },
+              backgroundColor: { duration: 4, repeat: Infinity, ease: "linear", times: NODE_TIMES },
+            }}
           />
         )}
       </div>
@@ -178,13 +132,7 @@ export function ArchitectureTrace() {
         {hoveredNode ? hoveredNode.blurb : "Hover a node to see what I built there."}
       </p>
 
-      <p className="mt-4 max-w-[68ch] text-sm leading-relaxed text-slate">
-        This is the actual HemoCue request path, not a generic diagram: a field
-        device syncs a screening reading through a Cognito-authenticated endpoint
-        to the Spring Boot API, which a program manager&rsquo;s React portal later
-        queries over REST against an indexed PostgreSQL database. Timings above are
-        illustrative, not measured production figures.
-      </p>
+      <p className="mt-4 max-w-[68ch] text-sm leading-relaxed text-slate">{TRACE_DESCRIPTION}</p>
     </div>
   );
 }
