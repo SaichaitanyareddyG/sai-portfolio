@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls -la ~/Downloads/ 2>/dev/null | head -50)",
+      "Read(//Users/sai/Downloads/**)",
+      "Bash(npm -v)",
+      "Bash(npx --yes create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-npm --no-turbopack)"
+    ],
+    "additionalDirectories": [
+      "/Users/sai/Downloads/files (2)"
+    ]
+  }
+}
