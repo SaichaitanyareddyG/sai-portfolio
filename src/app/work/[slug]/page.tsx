@@ -33,7 +33,7 @@ export default async function CaseStudyPage({
   )) as CaseStudyModule;
 
   return (
-    <article className="mx-auto max-w-2xl px-6 py-16">
+    <article id="main-content" className="mx-auto max-w-2xl px-6 py-16">
       <Link href="/#work" className="font-mono text-sm text-slate hover:text-instrument">
         ← Back
       </Link>

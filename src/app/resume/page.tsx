@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function ResumePage() {
   return (
-    <div className="mx-auto max-w-2xl px-6 py-24">
+    <div id="main-content" className="mx-auto max-w-2xl px-6 py-24">
       <Link href="/#contact" className="font-mono text-sm text-slate hover:text-instrument">
         ← Back
       </Link>
