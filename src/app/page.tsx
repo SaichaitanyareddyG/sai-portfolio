@@ -4,6 +4,8 @@ import { projects } from "@/content/projects";
 import { caseStudies } from "@/content/case-studies";
 import { Hero } from "@/components/sections/Hero";
 import { Statement } from "@/components/sections/Statement";
+import { Companies } from "@/components/sections/Companies";
+import { companies } from "@/content/companies";
 import { WorkRail } from "@/components/sections/WorkRail";
 import { Timeline } from "@/components/sections/Timeline";
 import { SkillsMarquee } from "@/components/sections/SkillsMarquee";
@@ -25,6 +27,8 @@ export default function Home() {
         location={SITE.location}
         availability={SITE.availability}
       />
+
+      <Companies companies={companies} />
 
       <Statement id="about" text={STATEMENT} />
 

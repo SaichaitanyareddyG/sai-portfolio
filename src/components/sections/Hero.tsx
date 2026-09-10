@@ -39,10 +39,10 @@ export function Hero({
       />
 
       <div className="relative mx-auto w-full max-w-[110rem] px-5 sm:px-8 lg:px-14">
-        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
-          <span className="eyebrow">{location}</span>
-          <span aria-hidden="true" className="h-px w-10 bg-[var(--hairline)]" />
-          <span className="inline-flex items-center gap-2 text-xs text-ash">
+        {/* Solid chips rather than bare dim text — this sits directly on top of
+            the particle field, where low-contrast type disappears. */}
+        <div className="flex flex-wrap items-center gap-2.5">
+          <span className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/12 px-3 py-1.5 text-xs font-medium text-accent backdrop-blur-sm">
             <span className="relative flex h-1.5 w-1.5">
               {!reducedMotion && (
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-70" />
@@ -50,6 +50,10 @@ export function Hero({
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
             </span>
             {availability}
+          </span>
+
+          <span className="inline-flex items-center rounded-full border border-[var(--hairline)] bg-void/70 px-3 py-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-chalk/75 backdrop-blur-sm">
+            {location}
           </span>
         </div>
 
