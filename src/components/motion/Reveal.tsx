@@ -35,8 +35,8 @@ export function Reveal({
 }
 
 /**
- * Line-by-line mask reveal. Each line rides up out of its own clipped track,
- * which is what separates this from a plain fade.
+ * Line-by-line mask reveal — each line rides up out of its own clipped track.
+ * That vertical travel is what separates this from a plain fade.
  */
 export function MaskText({
   lines,
@@ -59,18 +59,25 @@ export function MaskText({
             {line}
           </span>
         ) : (
-          <span key={i} className={`line-mask ${lineClassName}`}>
+          // The observer has to watch the mask, not the line inside it: the
+          // line starts translated fully outside its own overflow:hidden box,
+          // so its intersection ratio is zero and whileInView would never fire.
+          <motion.span
+            key={i}
+            className={`line-mask ${lineClassName}`}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-8% 0px" }}
+          >
             <motion.span
               data-reveal
               className="block"
-              initial={{ y: "110%" }}
-              whileInView={{ y: "0%" }}
-              viewport={{ once: true, margin: "-8% 0px" }}
+              variants={{ hidden: { y: "110%" }, visible: { y: "0%" } }}
               transition={{ duration: 0.9, delay: delay + i * 0.075, ease: EASE }}
             >
               {line}
             </motion.span>
-          </span>
+          </motion.span>
         ),
       )}
     </span>

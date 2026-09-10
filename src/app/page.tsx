@@ -1,30 +1,47 @@
 import { journey } from "@/content/journey";
 import { skills } from "@/content/skills";
 import { projects } from "@/content/projects";
-import { places } from "@/content/places";
 import { caseStudies } from "@/content/case-studies";
-import { HomeClient } from "@/components/HomeClient";
+import { Hero } from "@/components/sections/Hero";
+import { Statement } from "@/components/sections/Statement";
+import { WorkRail } from "@/components/sections/WorkRail";
+import { Timeline } from "@/components/sections/Timeline";
+import { SkillsMarquee } from "@/components/sections/SkillsMarquee";
+import { Projects } from "@/components/sections/Projects";
+import { Contact } from "@/components/sections/Contact";
+import { SITE } from "@/content/site";
 
-const EMAIL = "sai29chaitu@gmail.com";
-const NOTICE_PERIOD = "60 days";
-const GITHUB = "https://github.com/SaichaitanyareddyG";
-const LINKEDIN = "https://linkedin.com/in/saichaitanyareddyg";
-/** First paid engineering role (Wiley mthree, Jan 2022) — drives uptime/experience. */
-const EXP_START = "2022-01-01";
+const STATEMENT =
+  "I build systems where data has to move fast and still be correct — aircraft telemetry that outruns the browser, and anemia screenings from remote clinics that have to reach the right person and nobody else.";
 
 export default function Home() {
   return (
-    <HomeClient
-      journey={journey}
-      skills={skills}
-      projects={projects}
-      places={places}
-      caseStudies={caseStudies}
-      email={EMAIL}
-      noticePeriod={NOTICE_PERIOD}
-      github={GITHUB}
-      linkedin={LINKEDIN}
-      expStart={EXP_START}
-    />
+    <main id="main-content">
+      <div id="top" />
+
+      <Hero
+        name={["Sai Chaitanya", "Reddy Ganugapenta"]}
+        role={SITE.role}
+        location={SITE.location}
+        availability={SITE.availability}
+      />
+
+      <Statement id="about" text={STATEMENT} />
+
+      <WorkRail caseStudies={caseStudies} />
+
+      <Timeline journey={journey} />
+
+      <SkillsMarquee skills={skills} />
+
+      <Projects projects={projects} />
+
+      <Contact
+        email={SITE.email}
+        github={SITE.github}
+        linkedin={SITE.linkedin}
+        noticePeriod={SITE.noticePeriod}
+      />
+    </main>
   );
 }

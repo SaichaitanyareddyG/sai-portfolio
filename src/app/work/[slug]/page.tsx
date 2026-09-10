@@ -1,13 +1,28 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { caseStudies } from "@/content/case-studies";
-import { StackChip } from "@/components/StackChip";
+import { Tag } from "@/components/ui/Tag";
 
 export function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.slug }));
 }
 
 export const dynamicParams = false;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const summary = caseStudies.find((c) => c.slug === slug);
+  if (!summary) return {};
+  return {
+    title: `${summary.title} — ${summary.org}`,
+    description: summary.summary,
+  };
+}
 
 type CaseStudyModule = {
   default: React.ComponentType;
@@ -28,35 +43,44 @@ export default async function CaseStudyPage({
   const summary = caseStudies.find((c) => c.slug === slug);
   if (!summary) notFound();
 
-  const { default: CaseStudy, metadata } = (await import(
+  const { default: CaseStudy } = (await import(
     `@/content/case-studies/${slug}.mdx`
   )) as CaseStudyModule;
 
   return (
-    <article id="main-content" className="mx-auto max-w-2xl px-4 pt-20 pb-24 sm:px-6">
-      <Link href="/#work" className="font-mono text-sm text-slate hover:text-instrument">
-        ← cd ~/work
+    <main id="main-content" className="mx-auto w-full max-w-4xl px-5 pb-28 pt-28 sm:px-8">
+      <Link href="/#work" className="text-sm text-ash link-wipe">
+        ← Back to work
       </Link>
 
-      <header className="mt-8 mb-10 border-b border-slate/25 pb-8">
-        <p className="font-mono text-sm">
-          <span className="text-phosphor">$</span>{" "}
-          <span className="text-slate">cat</span> {slug}.md
-        </p>
-        <h1 className="mt-4 text-3xl font-semibold tracking-tight">{metadata.title}</h1>
-        <p className="mt-2 font-mono text-sm text-slate">
-          {metadata.org} · {metadata.dates}
-        </p>
-        <ul className="mt-4 flex flex-wrap gap-2">
-          {metadata.stack.map((tag) => (
-            <StackChip key={tag} label={tag} />
+      <header className="mt-10 border-b border-[var(--hairline)] pb-10">
+        <p className="text-sm text-accent">{summary.org}</p>
+        <h1 className="display mt-3 text-[clamp(2rem,6vw,4rem)]">{summary.title}</h1>
+        <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-ash">{summary.summary}</p>
+
+        <div className="mt-8 flex flex-wrap items-baseline gap-x-10 gap-y-4">
+          <div>
+            <p className="eyebrow">Timeline</p>
+            <p className="mt-1 text-sm">{summary.dates}</p>
+          </div>
+          <div>
+            <p className="eyebrow">Impact</p>
+            <p className="mt-1 text-sm">
+              <span className="text-accent">{summary.metric}</span> {summary.metricLabel}
+            </p>
+          </div>
+        </div>
+
+        <ul className="mt-8 flex flex-wrap gap-2">
+          {summary.stack.map((tag) => (
+            <Tag key={tag} label={tag} />
           ))}
         </ul>
       </header>
 
-      <div className="font-prose prose prose-neutral max-w-none dark:prose-invert prose-headings:font-semibold prose-headings:font-mono prose-headings:tracking-tight prose-a:text-instrument prose-code:font-mono">
+      <div className="prose prose-invert mt-12 max-w-none prose-headings:font-medium prose-headings:tracking-tight prose-p:text-ash prose-li:text-ash prose-strong:text-chalk prose-a:text-accent">
         <CaseStudy />
       </div>
-    </article>
+    </main>
   );
 }

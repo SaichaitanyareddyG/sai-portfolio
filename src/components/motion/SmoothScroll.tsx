@@ -7,9 +7,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 
 /**
- * Lenis drives the scroll position and GSAP drives the clock. Running Lenis on
- * its own RAF alongside ScrollTrigger's makes scrubbed animations lag a frame
- * behind the content they're pinned to, so both share gsap.ticker.
+ * Lenis owns the scroll position, GSAP owns the clock. Left on separate RAF
+ * loops, scrubbed animations lag a frame behind the content they're pinned to.
  */
 export function SmoothScroll() {
   const reducedMotion = useReducedMotion();
@@ -25,7 +24,6 @@ export function SmoothScroll() {
     });
 
     lenis.on("scroll", ScrollTrigger.update);
-
     const raf = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);

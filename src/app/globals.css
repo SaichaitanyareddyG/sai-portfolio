@@ -66,6 +66,10 @@
 html {
   /* Lenis drives scrolling; native smooth would fight it. */
   scroll-behavior: auto;
+  /* `clip`, not `hidden`, and on html rather than body: `overflow-x: hidden`
+     on body makes body its own scroll container, and anything past the html
+     box then fails to paint entirely. */
+  overflow-x: clip;
 }
 
 body {
@@ -73,7 +77,6 @@ body {
   color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
   line-height: 1.6;
-  overflow-x: hidden;
   transition:
     background-color 400ms var(--ease-in-out),
     color 400ms var(--ease-in-out);

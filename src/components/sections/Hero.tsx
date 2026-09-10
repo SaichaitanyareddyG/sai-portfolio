@@ -1,0 +1,85 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { MaskText } from "@/components/motion/Reveal";
+import { useReducedMotion } from "@/lib/useReducedMotion";
+
+// WebGL never runs on the server, and it shouldn't block first paint either.
+const HeroScene = dynamic(() => import("@/components/three/HeroScene"), { ssr: false });
+
+export function Hero({
+  name,
+  role,
+  location,
+  availability,
+}: {
+  name: string[];
+  role: string;
+  location: string;
+  availability: string;
+}) {
+  const reducedMotion = useReducedMotion();
+
+  return (
+    <section className="relative flex min-h-screen flex-col justify-end overflow-hidden pb-16 pt-32">
+      <HeroScene />
+
+      {/* Keeps the type legible wherever the particles happen to bunch up. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_45%,transparent_25%,var(--color-void)_92%)]"
+      />
+
+      <div className="relative mx-auto w-full max-w-[110rem] px-5 sm:px-8 lg:px-14">
+        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
+          <span className="eyebrow">{location}</span>
+          <span aria-hidden="true" className="h-px w-10 bg-[var(--hairline)]" />
+          <span className="inline-flex items-center gap-2 text-xs text-ash">
+            <span className="relative flex h-1.5 w-1.5">
+              {!reducedMotion && (
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-70" />
+              )}
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
+            </span>
+            {availability}
+          </span>
+        </div>
+
+        <h1 className="display mt-7 text-[clamp(2.6rem,10.5vw,10rem)]">
+          <MaskText lines={name} lineClassName="pb-[0.06em]" />
+        </h1>
+
+        <div className="mt-9 flex flex-col gap-8 border-t border-[var(--hairline)] pt-7 md:flex-row md:items-end md:justify-between">
+          <p className="max-w-xl text-base leading-relaxed text-ash sm:text-lg">{role}</p>
+
+          <nav className="flex shrink-0 gap-7 text-sm">
+            <Link href="#work" className="link-wipe">
+              Selected work
+            </Link>
+            <Link href="#contact" className="link-wipe text-ash hover:text-chalk">
+              Get in touch
+            </Link>
+          </nav>
+        </div>
+      </div>
+
+      {!reducedMotion && (
+        <motion.div
+          aria-hidden="true"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.4, duration: 0.8 }}
+          className="pointer-events-none absolute bottom-6 left-1/2 hidden -translate-x-1/2 md:block"
+        >
+          <motion.span
+            animate={{ y: [0, 9, 0] }}
+            transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+            className="block h-9 w-px bg-gradient-to-b from-transparent via-ash to-transparent"
+          />
+        </motion.div>
+      )}
+    </section>
+  );
+}

@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Geist, JetBrains_Mono } from "next/font/google";
-import { PrimaryNav } from "@/components/nav/PrimaryNav";
+import { Nav } from "@/components/site/Nav";
+import { Footer } from "@/components/site/Footer";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { SITE } from "@/content/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -9,28 +12,26 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
-const terminalMono = JetBrains_Mono({
-  variable: "--font-terminal",
+const monoFace = JetBrains_Mono({
+  variable: "--font-mono-face",
   subsets: ["latin"],
 });
 
-const TITLE = "Sai Chaitanya Reddy Ganugapenta — Full-stack engineer";
-const DESCRIPTION =
-  "Full-stack engineer building real-time systems and the data under them. Java/Spring Boot, React/TypeScript, PostgreSQL, AWS. Based in Bangalore.";
+const TITLE = `${SITE.name} — ${SITE.title}`;
 
 export const metadata: Metadata = {
   title: TITLE,
-  description: DESCRIPTION,
+  description: SITE.role,
   openGraph: {
     title: TITLE,
-    description: DESCRIPTION,
+    description: SITE.role,
     type: "website",
     locale: "en_IN",
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
-    description: DESCRIPTION,
+    description: SITE.role,
   },
 };
 
@@ -42,19 +43,19 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      // The theme-init script below sets data-theme on this element before
-      // hydration (to avoid a flash of the wrong theme); React never rendered
-      // that attribute itself, so it would otherwise warn about a mismatch.
+      // The theme script below sets data-theme before hydration to avoid a
+      // flash; React never rendered that attribute, so it would warn otherwise.
       suppressHydrationWarning
-      className={`${geistSans.variable} ${terminalMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${monoFace.variable}`}
     >
-      <body className="min-h-full flex flex-col">
-        {/* Scroll-reveal animations ship as inline opacity:0 in the SSR markup.
-            Without JS that content would never un-hide, so force it visible —
-            a stylesheet !important is the one thing that outranks inline style. */}
+      <body className="grain antialiased">
+        {/* Scroll reveals ship as inline opacity:0 in the SSR markup. Without JS
+            that content would never un-hide — and a stylesheet !important is
+            the one thing that outranks an inline style. */}
         <noscript>
-          <style>{`[data-reveal],[data-reveal] *{opacity:1!important;transform:none!important}`}</style>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
         </noscript>
+
         <Script id="theme-init" strategy="beforeInteractive">
           {`try {
             if (localStorage.getItem('theme') === 'light') {
@@ -62,15 +63,18 @@ export default function RootLayout({
             }
           } catch (e) {}`}
         </Script>
+
         <a
           href="#main-content"
-          className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-2 focus-visible:top-2 focus-visible:z-100 focus-visible:rounded focus-visible:bg-phosphor focus-visible:px-4 focus-visible:py-2 focus-visible:font-mono focus-visible:text-sm focus-visible:text-paper"
+          className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-3 focus-visible:top-3 focus-visible:z-100 focus-visible:bg-accent focus-visible:px-4 focus-visible:py-2 focus-visible:text-sm focus-visible:text-void"
         >
           Skip to content
         </a>
-        <PrimaryNav />
+
+        <SmoothScroll />
+        <Nav name={SITE.shortName} />
         {children}
-        <div className="crt-overlay" aria-hidden="true" />
+        <Footer name={SITE.name} />
       </body>
     </html>
   );

@@ -10,28 +10,26 @@ import {
 } from "@/content/resume";
 
 export const metadata: Metadata = {
-  title: "Résumé — Sai Chaitanya Reddy Ganugapenta",
-  description:
-    "Full Stack Engineer with 4+ years building scalable web applications, microservices and REST APIs with Java, Spring Boot, React, TypeScript, PostgreSQL and AWS.",
+  title: `Résumé — ${resumeMeta.name}`,
+  description: summary,
 };
 
-function SectionHeading({ children }: { children: React.ReactNode }) {
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <h2 className="mt-12 border-b border-slate/25 pb-2 font-mono text-xs uppercase tracking-[0.16em] text-phosphor">
-      {children}
-    </h2>
+    <section className="border-t border-[var(--hairline)] py-10 sm:grid sm:grid-cols-[10rem_1fr] sm:gap-10">
+      <h2 className="eyebrow sm:pt-1">{title}</h2>
+      <div className="mt-4 sm:mt-0">{children}</div>
+    </section>
   );
 }
 
 function Bullets({ items }: { items: string[] }) {
   return (
-    <ul className="mt-2 space-y-1.5 font-prose text-sm leading-relaxed">
-      {items.map((b, i) => (
-        <li key={i} className="flex gap-2">
-          <span aria-hidden="true" className="mt-0.5 shrink-0 font-mono text-slate">
-            –
-          </span>
-          <span>{b}</span>
+    <ul className="mt-3 space-y-2 text-sm leading-relaxed text-ash">
+      {items.map((item, i) => (
+        <li key={i} className="flex gap-3">
+          <span aria-hidden="true" className="mt-2.5 h-px w-3 shrink-0 bg-ash/50" />
+          <span>{item}</span>
         </li>
       ))}
     </ul>
@@ -40,107 +38,99 @@ function Bullets({ items }: { items: string[] }) {
 
 export default function ResumePage() {
   return (
-    <article id="main-content" className="mx-auto max-w-3xl px-4 pt-20 pb-24 sm:px-6">
-      <Link href="/#contact" className="font-mono text-sm text-slate hover:text-instrument">
-        ← cd ~/
+    <main id="main-content" className="mx-auto w-full max-w-4xl px-5 pb-28 pt-28 sm:px-8">
+      <Link href="/" className="text-sm text-ash link-wipe">
+        ← Back
       </Link>
 
-      <header className="mt-8 border-b border-slate/25 pb-6">
-        <p className="font-mono text-sm">
-          <span className="text-phosphor">$</span>{" "}
-          <span className="text-slate">cat</span> resume.md
-        </p>
+      <header className="mt-10 pb-10">
+        <h1 className="display text-[clamp(2rem,6vw,4rem)]">{resumeMeta.name}</h1>
+        <p className="mt-2 text-base text-accent">{resumeMeta.title}</p>
 
-        <h1 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
-          {resumeMeta.name}
-        </h1>
-        <p className="mt-1 font-mono text-sm text-instrument">{resumeMeta.title}</p>
-
-        <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-slate">
+        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ash">
           <span>{resumeMeta.location}</span>
-          <span>{resumeMeta.phone}</span>
-          <a href={`mailto:${resumeMeta.email}`} className="text-instrument link-wipe">
+          <a href={`mailto:${resumeMeta.email}`} className="link-wipe">
             {resumeMeta.email}
-          </a>
-          <a
-            href={`https://${resumeMeta.linkedin}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-instrument link-wipe"
-          >
-            {resumeMeta.linkedin}
           </a>
           <a
             href={`https://${resumeMeta.github}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-instrument link-wipe"
+            className="link-wipe"
           >
             {resumeMeta.github}
+          </a>
+          <a
+            href={`https://${resumeMeta.linkedin}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-wipe"
+          >
+            {resumeMeta.linkedin}
           </a>
         </div>
 
         <a
           href={resumeMeta.pdf}
           download
-          className="mt-5 inline-block border border-phosphor/40 bg-phosphor/10 px-3 py-1.5 font-mono text-xs text-phosphor transition-colors hover:bg-phosphor/20 motion-reduce:transition-none"
+          className="mt-8 inline-block border border-accent/50 px-4 py-2 text-sm text-accent transition-colors hover:bg-accent hover:text-void"
         >
-          ↓ download PDF
+          Download PDF ↓
         </a>
       </header>
 
-      <SectionHeading>professional summary</SectionHeading>
-      <p className="mt-3 font-prose text-sm leading-relaxed">{summary}</p>
+      <Section title="Summary">
+        <p className="max-w-[70ch] text-sm leading-relaxed text-ash">{summary}</p>
+      </Section>
 
-      <SectionHeading>technical skills</SectionHeading>
-      <dl className="mt-3 space-y-2.5">
-        {technicalSkills.map((group) => (
-          <div key={group.label} className="sm:grid sm:grid-cols-[9rem_1fr] sm:gap-4">
-            <dt className="font-mono text-xs text-slate sm:text-right">{group.label}</dt>
-            <dd className="font-prose text-sm leading-relaxed">{group.items}</dd>
-          </div>
-        ))}
-      </dl>
-
-      <SectionHeading>professional experience</SectionHeading>
-      <div className="mt-4 space-y-8">
-        {experience.map((role) => (
-          <section key={`${role.org}-${role.dates}`}>
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-              <h3 className="text-base font-semibold tracking-tight">{role.org}</h3>
-              <p className="font-mono text-xs text-slate">{role.dates}</p>
+      <Section title="Skills">
+        <dl className="space-y-3">
+          {technicalSkills.map((group) => (
+            <div key={group.label} className="sm:grid sm:grid-cols-[8rem_1fr] sm:gap-4">
+              <dt className="font-mono text-xs text-ash">{group.label}</dt>
+              <dd className="text-sm leading-relaxed">{group.items}</dd>
             </div>
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-              <p className="font-mono text-sm text-instrument">{role.role}</p>
-              <p className="font-mono text-xs text-slate">{role.location}</p>
-            </div>
-            <Bullets items={role.bullets} />
-          </section>
-        ))}
-      </div>
+          ))}
+        </dl>
+      </Section>
 
-      <SectionHeading>projects</SectionHeading>
-      <div className="mt-4 space-y-8">
-        {resumeProjects.map((project) => (
-          <section key={project.name}>
-            <h3 className="text-base font-semibold tracking-tight">{project.name}</h3>
-            <p className="mt-0.5 font-mono text-xs text-slate">{project.stack}</p>
-            <Bullets items={project.bullets} />
-          </section>
-        ))}
-      </div>
+      <Section title="Experience">
+        <div className="space-y-10">
+          {experience.map((role) => (
+            <article key={`${role.org}-${role.dates}`}>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                <h3 className="text-lg tracking-tight">{role.org}</h3>
+                <p className="font-mono text-xs text-ash">{role.dates}</p>
+              </div>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                <p className="text-sm text-accent">{role.role}</p>
+                <p className="font-mono text-xs text-ash">{role.location}</p>
+              </div>
+              <Bullets items={role.bullets} />
+            </article>
+          ))}
+        </div>
+      </Section>
 
-      <SectionHeading>education</SectionHeading>
-      <section className="mt-4">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-          <h3 className="text-base font-semibold tracking-tight">{education.school}</h3>
-          <p className="font-mono text-xs text-slate">{education.dates}</p>
+      <Section title="Projects">
+        <div className="space-y-10">
+          {resumeProjects.map((project) => (
+            <article key={project.name}>
+              <h3 className="text-lg tracking-tight">{project.name}</h3>
+              <p className="mt-1 font-mono text-xs text-ash">{project.stack}</p>
+              <Bullets items={project.bullets} />
+            </article>
+          ))}
         </div>
+      </Section>
+
+      <Section title="Education">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-          <p className="font-prose text-sm">{education.degree}</p>
-          <p className="font-mono text-xs text-slate">{education.location}</p>
+          <h3 className="text-lg tracking-tight">{education.school}</h3>
+          <p className="font-mono text-xs text-ash">{education.dates}</p>
         </div>
-      </section>
-    </article>
+        <p className="mt-1 text-sm text-ash">{education.degree}</p>
+      </Section>
+    </main>
   );
 }
