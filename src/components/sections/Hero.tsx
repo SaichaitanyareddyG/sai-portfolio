@@ -26,10 +26,16 @@ export function Hero({
     <section className="relative flex min-h-screen flex-col justify-end overflow-hidden pb-16 pt-32">
       <HeroScene />
 
-      {/* Keeps the type legible wherever the particles happen to bunch up. */}
+      {/* Two scrims: a radial one to sink the sphere's edges into the ground,
+          and a linear one so the copy at the bottom always has a dark floor
+          under it wherever the particles happen to bunch up. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_45%,transparent_25%,var(--color-void)_92%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_42%,transparent_20%,var(--color-void)_92%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] bg-[linear-gradient(to_top,var(--color-void)_28%,transparent_100%)]"
       />
 
       <div className="relative mx-auto w-full max-w-[110rem] px-5 sm:px-8 lg:px-14">

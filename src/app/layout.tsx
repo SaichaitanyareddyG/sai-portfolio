@@ -19,7 +19,15 @@ const monoFace = JetBrains_Mono({
 
 const TITLE = `${SITE.name} — ${SITE.title}`;
 
+// Without this, absolute OG/Twitter image URLs resolve against localhost in
+// production. Vercel supplies VERCEL_URL; set NEXT_PUBLIC_SITE_URL for a
+// custom domain.
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000");
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: TITLE,
   description: SITE.role,
   openGraph: {
