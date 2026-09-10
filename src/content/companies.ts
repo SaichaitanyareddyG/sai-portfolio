@@ -1,14 +1,15 @@
 export type Company = {
   name: string;
-  /** Shown when there's no logo file — the site's own type, not a fake logo. */
+  /** Fallback when there's no mark — the site's own type, not a fake logo. */
   wordmark: string;
   role: string;
   years: string;
+  /** simple-icons export name, when the brand ships one (CC0 icon set). */
+  icon?: "siBoeing";
   /**
-   * Drop an official SVG at /public/logos/<file>.svg and set it here; the strip
-   * renders the real mark instead of the wordmark. Left undefined on purpose —
-   * company logos are trademarks and should come from the owner's brand kit,
-   * not scraped off the web.
+   * Drop an official file at /public/logos/<name>.svg and set it here to
+   * override everything above. Left undefined deliberately: company logos are
+   * trademarks and belong to the owner's brand kit, not a web scrape.
    */
   logo?: string;
   url?: string;
@@ -27,6 +28,7 @@ export const companies: Company[] = [
     wordmark: "Boeing",
     role: "Software Engineer",
     years: "2023 – 2025",
+    icon: "siBoeing",
     url: "https://www.boeing.co.in",
   },
   {

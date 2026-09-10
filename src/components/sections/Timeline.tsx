@@ -1,12 +1,15 @@
 "use client";
 
 import { useRef } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { motion, useScroll, useSpring } from "framer-motion";
 import type { JourneyStop } from "@/content/journey";
 import { Reveal } from "@/components/motion/Reveal";
 import { Tag } from "@/components/ui/Tag";
 import { useReducedMotion } from "@/lib/useReducedMotion";
+
+const JourneyScene = dynamic(() => import("@/components/three/JourneyScene"), { ssr: false });
 
 export function Timeline({ journey }: { journey: JourneyStop[] }) {
   const reducedMotion = useReducedMotion();
@@ -23,14 +26,22 @@ export function Timeline({ journey }: { journey: JourneyStop[] }) {
   return (
     <section
       id="journey"
-      className="mx-auto w-full max-w-[110rem] scroll-mt-24 px-5 py-24 sm:px-8 sm:py-32 lg:px-14"
+      className="relative mx-auto w-full max-w-[110rem] scroll-mt-24 px-5 py-24 sm:px-8 sm:py-32 lg:px-14"
     >
-      <div className="flex items-baseline justify-between gap-6">
+      {/* The career path rendered in space, behind the readable timeline.
+          Decorative: every fact stays in the DOM in front of it. */}
+      {!reducedMotion && (
+        <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[42%] lg:block">
+          <JourneyScene count={journey.length} />
+        </div>
+      )}
+
+      <div className="relative flex items-baseline justify-between gap-6">
         <h2 className="eyebrow">Journey</h2>
         <p className="text-xs text-ash">{journey.length} stops</p>
       </div>
 
-      <div ref={ref} className="relative mt-14 pl-7 sm:pl-10">
+      <div ref={ref} className="relative mt-14 max-w-[62rem] pl-7 sm:pl-10">
         {/* Rail: a dim track with a scroll-driven fill riding over it. */}
         <span
           aria-hidden="true"
