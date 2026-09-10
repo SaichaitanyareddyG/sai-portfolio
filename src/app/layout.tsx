@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, JetBrains_Mono } from "next/font/google";
 import { PrimaryNav } from "@/components/nav/PrimaryNav";
 import "./globals.css";
 
@@ -9,8 +9,8 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const terminalMono = JetBrains_Mono({
+  variable: "--font-terminal",
   subsets: ["latin"],
 });
 
@@ -32,7 +32,7 @@ export default function RootLayout({
       // hydration (to avoid a flash of the wrong theme); React never rendered
       // that attribute itself, so it would otherwise warn about a mismatch.
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${terminalMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <Script id="theme-init" strategy="beforeInteractive">
@@ -44,12 +44,13 @@ export default function RootLayout({
         </Script>
         <a
           href="#main-content"
-          className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-2 focus-visible:top-2 focus-visible:z-100 focus-visible:rounded focus-visible:bg-instrument focus-visible:px-4 focus-visible:py-2 focus-visible:font-mono focus-visible:text-sm focus-visible:text-paper"
+          className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-2 focus-visible:top-2 focus-visible:z-100 focus-visible:rounded focus-visible:bg-phosphor focus-visible:px-4 focus-visible:py-2 focus-visible:font-mono focus-visible:text-sm focus-visible:text-paper"
         >
           Skip to content
         </a>
         <PrimaryNav />
         {children}
+        <div className="crt-overlay" aria-hidden="true" />
       </body>
     </html>
   );

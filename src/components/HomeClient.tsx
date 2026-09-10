@@ -1,8 +1,7 @@
 "use client";
 
-import { useRef } from "react";
 import Link from "next/link";
-import { useScroll, useSpring, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { revealVariants, revealViewport, staggerContainer, staggerItem } from "@/lib/motion";
 import type { JourneyStop } from "@/content/journey";
 import type { SkillGroup } from "@/content/skills";
@@ -10,15 +9,16 @@ import type { Project } from "@/content/projects";
 import type { Place } from "@/content/places";
 import type { CaseStudySummary } from "@/content/case-studies";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
-import { IstClock } from "@/components/IstClock";
-import { StackChip } from "@/components/StackChip";
 import { LayerChips } from "@/components/layer/LayerChips";
-import { LayerFilterable } from "@/components/layer/LayerFilterable";
-import { WaveformSpine } from "@/components/WaveformSpine";
-import { HudReadout } from "@/components/HudReadout";
-import { TechStackSection } from "@/components/TechStackSection";
 import { ArchitectureTraceWrapper } from "@/components/ArchitectureTraceWrapper";
-import { SectionShell } from "@/components/SectionShell";
+import { BootSequence } from "@/components/os/BootSequence";
+import { HeroTerminal } from "@/components/os/HeroTerminal";
+import { TerminalPrompt } from "@/components/os/TerminalPrompt";
+import { Panel } from "@/components/os/Panel";
+import { GitLog } from "@/components/os/GitLog";
+import { FileList } from "@/components/os/FileList";
+import { ProcessTable } from "@/components/os/ProcessTable";
+import { StatusBar } from "@/components/os/StatusBar";
 import { useActiveSection } from "@/lib/useActiveSection";
 
 const PAGE_SECTION_IDS = [
@@ -31,6 +31,14 @@ const PAGE_SECTION_IDS = [
   "contact",
 ];
 
+const ABOUT = [
+  "I build full-stack systems where data has to move fast and be correct.",
+  "Right now I'm at Danaher, on HemoCue's healthcare data platform. Field health workers screen for anemia in villages and remote clinics, and their results have to come back to program managers as regional trends they can act on. That's Java and Spring Boot services, a React portal, and a lot of care about who is allowed to see whose patient data.",
+  "Before that I spent three years at Boeing on aircraft telemetry — React and TypeScript over WebSockets, 3D mission visualisation in Cesium.js, and the unglamorous work of keeping a dashboard responsive when data arrives faster than a browser wants to render it.",
+  "In my own time I contribute to Healthyr, an open-source health platform, where I built a voice agent that lets people book appointments and set medication reminders by speaking instead of tapping through screens.",
+  "I'm strongest in Java and Spring Boot on the backend, React and TypeScript on the front, and PostgreSQL when queries stop being fast enough.",
+];
+
 export function HomeClient({
   journey,
   skills,
@@ -39,6 +47,9 @@ export function HomeClient({
   caseStudies,
   email,
   noticePeriod,
+  github,
+  linkedin,
+  expStart,
 }: {
   journey: JourneyStop[];
   skills: SkillGroup[];
@@ -47,276 +58,194 @@ export function HomeClient({
   caseStudies: CaseStudySummary[];
   email: string;
   noticePeriod: string;
+  github: string;
+  linkedin: string;
+  expStart: string;
 }) {
-  const journeySectionRef = useRef<HTMLElement>(null);
-  const journeyContainerRef = useRef<HTMLDivElement>(null);
-  const journeyItemRefs = useRef<(HTMLLIElement | null)[]>([]);
-
-  const { scrollYProgress: journeyRawProgress } = useScroll({
-    target: journeySectionRef,
-    offset: ["start end", "end start"],
-  });
-  const journeyProgress = useSpring(journeyRawProgress, { stiffness: 120, damping: 30 });
-
   const activeSection = useActiveSection(PAGE_SECTION_IDS);
-  const activeJourneyStopId = useActiveSection(journey.map((s) => s.id));
-  const activeJourneyStop = journey.find((s) => s.id === activeJourneyStopId);
+
+  const bootLines = [
+    { text: "SCRG-OS 2.6.0 — booting workstation" },
+    { text: "mount /about", status: "ok" as const },
+    { text: `load journey.db — ${journey.length} commits`, status: "ok" as const },
+    { text: `link case-studies — ${caseStudies.length} entries`, status: "ok" as const },
+    { text: `index skills — ${skills.reduce((n, g) => n + g.tags.length, 0)} items`, status: "ok" as const },
+    { text: "start shell", status: "ok" as const },
+    { text: "ready." },
+  ];
 
   return (
     <>
-      <header id="top" className="mx-auto w-full max-w-275 px-6 pt-24 pb-0 lg:px-16">
-        <p className="font-mono text-sm text-signal">
-          Available for full-stack &amp; backend roles
-        </p>
-        <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
-          Sai Chaitanya Reddy Ganugapenta
-        </h1>
-        <p className="mt-4 max-w-xl text-lg text-slate">
-          Full-stack engineer building real-time systems and the data under them.
-          Based in Bangalore.
-        </p>
-        <nav className="mt-8 flex gap-6 font-mono text-sm">
-          <Link href="#work" className="text-instrument link-wipe">
-            Selected work
-          </Link>
-          <Link href="#contact" className="text-instrument link-wipe">
-            Contact
-          </Link>
-        </nav>
-      </header>
+      <BootSequence lines={bootLines} />
 
-      <div>
-        <LayerChips />
+      <HeroTerminal
+        name="Sai Chaitanya Reddy Ganugapenta"
+        tagline="Full-stack engineer building real-time systems and the data under them. Java and Spring Boot on the backend, React and TypeScript on the front."
+        location="Bangalore, IN"
+        availability="available for full-stack & backend roles"
+      >
+        <TerminalPrompt
+          email={email}
+          github={github}
+          linkedin={linkedin}
+          expStart={expStart}
+        />
+      </HeroTerminal>
 
-        <main id="main-content" className="mx-auto w-full max-w-275 flex-1 px-6 lg:px-16">
-          <section
-            id="about"
-            aria-labelledby="about-heading"
-            className="border-t border-slate/20 pt-40 pb-16 lg:grid lg:grid-cols-[200px_1fr] lg:gap-16"
+      <LayerChips />
+
+      <main
+        id="main-content"
+        className="mx-auto w-full max-w-275 flex-1 space-y-14 px-4 pt-10 pb-20 sm:px-6 lg:px-16"
+      >
+        <Panel id="about" path="about" headingId="about-heading" meta="cat about.md">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={revealViewport}
+            variants={revealVariants}
+            className="mt-3 max-w-[70ch] space-y-4 font-prose text-base leading-relaxed"
           >
-            <h2 id="about-heading" className="font-mono text-sm text-slate">
-              About
-            </h2>
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={revealViewport}
-              variants={revealVariants}
-              className="mt-3 max-w-[68ch] space-y-4 text-base leading-relaxed lg:mt-0"
-            >
-              <p>I build full-stack systems where data has to move fast and be correct.</p>
-              <p>
-                Right now I&rsquo;m at Danaher, on HemoCue&rsquo;s healthcare data platform. Field
-                health workers screen for anemia in villages and remote clinics, and their
-                results have to come back to program managers as regional trends they can act
-                on. That&rsquo;s Java and Spring Boot services, a React portal, and a lot of care
-                about who is allowed to see whose patient data.
-              </p>
-              <p>
-                Before that I spent three years at Boeing on aircraft telemetry — React and
-                TypeScript over WebSockets, 3D mission visualisation in Cesium.js, and the
-                unglamorous work of keeping a dashboard responsive when data arrives faster
-                than a browser wants to render it.
-              </p>
-              <p>
-                In my own time I contribute to Healthyr, an open-source health platform, where
-                I built a voice agent that lets people book appointments and set medication
-                reminders by speaking instead of tapping through screens.
-              </p>
-              <p>
-                I&rsquo;m strongest in Java and Spring Boot on the backend, React and TypeScript
-                on the front, and PostgreSQL when queries stop being fast enough.
-              </p>
-            </motion.div>
-          </section>
+            {ABOUT.map((para, i) => (
+              <p key={i}>{para}</p>
+            ))}
+          </motion.div>
+        </Panel>
 
-          <section
-            id="journey"
-            ref={journeySectionRef}
-            aria-labelledby="journey-heading"
-            className="border-t border-slate/20 py-16 lg:grid lg:grid-cols-[200px_1fr] lg:gap-16"
-          >
-            <h2 id="journey-heading" className="font-mono text-sm text-slate">
-              Journey
-            </h2>
-            <div ref={journeyContainerRef} className="relative mt-3 max-w-[68ch] lg:mt-0">
-              <WaveformSpine
-                containerRef={journeyContainerRef}
-                itemRefs={journeyItemRefs}
-                points={journey.map((s) => ({
-                  amplitude: s.amplitude,
-                  discontinuity: s.discontinuity,
-                }))}
-                progress={journeyProgress}
-              />
-              <motion.ol
-                initial="hidden"
-                whileInView="visible"
-                viewport={revealViewport}
-                variants={staggerContainer(70)}
-                className="space-y-12 pl-16"
-              >
-                {journey.map((stop, i) => (
-                  <motion.li
-                    key={stop.id}
-                    ref={(el) => {
-                      journeyItemRefs.current[i] = el;
-                    }}
-                    variants={staggerItem}
-                    className="pl-2 lg:grid lg:grid-cols-[200px_1fr] lg:gap-16"
-                  >
-                    <div className="mb-2 lg:mb-0">
-                      {stop.relocation && (
-                        <p className="mb-1 font-mono text-xs text-signal">↳ relocation</p>
-                      )}
-                      <p className="font-mono text-xs text-slate">{stop.dates}</p>
-                      <p className="mt-1 font-mono text-xs uppercase tracking-wide text-slate">
-                        {stop.location}
-                      </p>
-                    </div>
-                    <LayerFilterable tags={stop.stack}>
-                      <h3 className="text-lg font-semibold">{stop.org}</h3>
-                      <p className="text-sm text-slate">{stop.role}</p>
-                      <ul className="mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed">
-                        {stop.bullets.map((bullet, bi) => (
-                          <li key={bi}>{bullet}</li>
-                        ))}
-                      </ul>
-                      {stop.stack.length > 0 && (
-                        <ul className="mt-3 flex flex-wrap gap-2">
-                          {stop.stack.map((tag) => (
-                            <StackChip key={tag} label={tag} />
-                          ))}
-                        </ul>
-                      )}
-                      {stop.caseStudySlug && (
-                        <Link
-                          href={`/work/${stop.caseStudySlug}`}
-                          className="mt-3 inline-block font-mono text-sm text-instrument link-wipe"
-                        >
-                          Read the case study →
-                        </Link>
-                      )}
-                    </LayerFilterable>
-                  </motion.li>
-                ))}
-              </motion.ol>
-            </div>
-          </section>
+        <Panel
+          id="journey"
+          path="journey"
+          headingId="journey-heading"
+          meta={`git log --graph · ${journey.length} commits`}
+        >
+          <GitLog journey={journey} />
+        </Panel>
 
-          <SectionShell id="work" label="Selected work">
+        <Panel
+          id="work"
+          path="work"
+          headingId="work-heading"
+          meta={`ls -la · ${caseStudies.length} files`}
+        >
+          <FileList caseStudies={caseStudies} />
+          <ArchitectureTraceWrapper />
+        </Panel>
+
+        <Panel
+          id="skills"
+          path="skills"
+          headingId="skills-heading"
+          meta={`top · ${skills.length} processes`}
+        >
+          <ProcessTable skills={skills} journey={journey} caseStudies={caseStudies} />
+        </Panel>
+
+        <Panel id="projects" path="projects" headingId="projects-heading" meta="ls">
+          {projects.length === 0 ? (
+            <p className="mt-3 font-mono text-sm text-slate">
+              <span className="text-slate/60">$</span> ls ~/projects — empty. more soon.
+            </p>
+          ) : (
             <motion.ul
               initial="hidden"
               whileInView="visible"
               viewport={revealViewport}
               variants={staggerContainer(70)}
-              className="space-y-12"
+              className="mt-4 divide-y divide-slate/10"
             >
-              {caseStudies.map((cs) => (
-                <motion.li key={cs.slug} variants={staggerItem}>
-                  <LayerFilterable tags={cs.stack}>
-                    <Link href={`/work/${cs.slug}`} className="group block">
-                      <h3 className="text-lg font-semibold group-hover:text-instrument">
-                        {cs.title}
-                      </h3>
-                      <p className="font-mono text-xs text-slate">
-                        {cs.org} · {cs.dates}
-                      </p>
-                    </Link>
-                  </LayerFilterable>
+              {projects.map((project) => (
+                <motion.li key={project.name} variants={staggerItem} className="py-3.5">
+                  <h3 className="text-lg font-semibold tracking-tight">{project.name}</h3>
+                  <p className="mt-1 font-prose text-sm text-slate">{project.description}</p>
                 </motion.li>
               ))}
             </motion.ul>
+          )}
+        </Panel>
 
-            <ArchitectureTraceWrapper />
-          </SectionShell>
+        <Panel id="places" path="places" headingId="places-heading" meta="ls">
+          {places.length === 0 ? (
+            <p className="mt-3 font-mono text-sm text-slate">
+              <span className="text-slate/60">$</span> ls ~/places — empty. more soon.
+            </p>
+          ) : (
+            <ul className="mt-4 grid grid-cols-2 gap-3 font-mono text-sm sm:grid-cols-3">
+              {places.map((place) => (
+                <li key={place.name}>
+                  {place.name} <span className="text-slate">— {place.year}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Panel>
 
-          <SectionShell id="skills" label="Skills">
-            <TechStackSection skills={skills} journey={journey} caseStudies={caseStudies} />
-          </SectionShell>
+        <Panel id="contact" path="contact" headingId="contact-heading" meta="cat contact.json">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={revealViewport}
+            variants={revealVariants}
+            className="mt-3 max-w-[70ch]"
+          >
+            <p className="font-prose text-base leading-relaxed">
+              Open to full-stack and backend roles. Based in Bangalore. Notice period:{" "}
+              {noticePeriod}.
+            </p>
 
-          <SectionShell id="projects" label="Projects">
-            {projects.length === 0 ? (
-              <p className="text-sm text-slate">More soon.</p>
-            ) : (
-              <motion.ul
-                initial="hidden"
-                whileInView="visible"
-                viewport={revealViewport}
-                variants={staggerContainer(70)}
-                className="space-y-12"
-              >
-                {projects.map((project) => (
-                  <motion.li key={project.name} variants={staggerItem}>
-                    <h3 className="text-lg font-semibold">{project.name}</h3>
-                    <p className="mt-1 text-sm">{project.description}</p>
-                  </motion.li>
-                ))}
-              </motion.ul>
-            )}
-          </SectionShell>
+            <dl className="mt-5 space-y-2 font-mono text-sm">
+              <div className="flex flex-wrap items-center gap-x-3">
+                <dt className="w-24 text-slate">email</dt>
+                <dd className="flex items-center gap-3">
+                  <a href={`mailto:${email}`} className="text-instrument link-wipe">
+                    {email}
+                  </a>
+                  <CopyEmailButton email={email} />
+                </dd>
+              </div>
+              <div className="flex flex-wrap items-center gap-x-3">
+                <dt className="w-24 text-slate">github</dt>
+                <dd>
+                  <a
+                    href={github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-instrument link-wipe"
+                  >
+                    {github.replace("https://", "")}
+                  </a>
+                </dd>
+              </div>
+              <div className="flex flex-wrap items-center gap-x-3">
+                <dt className="w-24 text-slate">linkedin</dt>
+                <dd>
+                  <a
+                    href={linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-instrument link-wipe"
+                  >
+                    {linkedin.replace("https://", "")}
+                  </a>
+                </dd>
+              </div>
+              <div className="flex flex-wrap items-center gap-x-3">
+                <dt className="w-24 text-slate">resume</dt>
+                <dd>
+                  <Link href="/resume" className="text-instrument link-wipe">
+                    /resume →
+                  </Link>
+                </dd>
+              </div>
+            </dl>
+          </motion.div>
+        </Panel>
+      </main>
 
-          <SectionShell id="places" label="Places">
-            {places.length === 0 ? (
-              <p className="text-sm text-slate">More soon.</p>
-            ) : (
-              <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-                {places.map((place) => (
-                  <li key={place.name} className="text-sm">
-                    {place.name} — {place.year}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </SectionShell>
-        </main>
-      </div>
-
-      <section
-        id="contact"
-        aria-labelledby="contact-heading"
-        className="mx-auto w-full max-w-275 border-t border-slate/20 px-6 py-16 lg:grid lg:grid-cols-[200px_1fr] lg:gap-16 lg:px-16"
-      >
-        <h2 id="contact-heading" className="font-mono text-sm text-slate">
-          Contact
-        </h2>
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={revealViewport}
-          variants={revealVariants}
-          className="mt-3 max-w-[68ch] lg:mt-0"
-        >
-          <p className="text-base">
-            Open to full-stack and backend roles. Based in Bangalore. Notice period:{" "}
-            {noticePeriod}.
-          </p>
-          <div className="mt-6 flex items-center gap-3 font-mono text-sm">
-            <a href={`mailto:${email}`} className="text-instrument link-wipe">
-              {email}
-            </a>
-            <CopyEmailButton email={email} />
-          </div>
-          <div className="mt-4 flex gap-6 font-mono text-sm">
-            <Link href="/resume" className="text-instrument link-wipe">
-              View résumé →
-            </Link>
-          </div>
-          <div className="mt-6">
-            <IstClock />
-          </div>
-        </motion.div>
-      </section>
-
-      <footer className="mx-auto w-full max-w-275 px-6 py-10 text-center font-mono text-xs text-slate lg:px-16">
-        Sai Chaitanya Reddy Ganugapenta
+      <footer className="mx-auto w-full max-w-275 px-4 pb-16 text-center font-mono text-xs text-slate sm:px-6 lg:px-16">
+        Sai Chaitanya Reddy Ganugapenta — built with Next.js. No trackers.
       </footer>
 
-      <HudReadout
-        section={activeSection}
-        journeyProgress={journeyProgress}
-        activeJourneyStop={activeJourneyStop}
-      />
+      <StatusBar section={activeSection || "portfolio"} expStart={expStart} />
     </>
   );
 }

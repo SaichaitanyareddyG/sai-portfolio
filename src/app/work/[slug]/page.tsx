@@ -33,13 +33,17 @@ export default async function CaseStudyPage({
   )) as CaseStudyModule;
 
   return (
-    <article id="main-content" className="mx-auto max-w-2xl px-6 py-16">
+    <article id="main-content" className="mx-auto max-w-2xl px-4 pt-20 pb-24 sm:px-6">
       <Link href="/#work" className="font-mono text-sm text-slate hover:text-instrument">
-        ← Back
+        ← cd ~/work
       </Link>
 
-      <header className="mt-8 mb-10 border-b border-slate/20 pb-8">
-        <h1 className="text-3xl font-semibold tracking-tight">{metadata.title}</h1>
+      <header className="mt-8 mb-10 border-b border-slate/25 pb-8">
+        <p className="font-mono text-sm">
+          <span className="text-phosphor">$</span>{" "}
+          <span className="text-slate">cat</span> {slug}.md
+        </p>
+        <h1 className="mt-4 text-3xl font-semibold tracking-tight">{metadata.title}</h1>
         <p className="mt-2 font-mono text-sm text-slate">
           {metadata.org} · {metadata.dates}
         </p>
@@ -50,7 +54,7 @@ export default async function CaseStudyPage({
         </ul>
       </header>
 
-      <div className="prose prose-neutral max-w-none dark:prose-invert prose-headings:font-semibold prose-a:text-instrument">
+      <div className="font-prose prose prose-neutral max-w-none dark:prose-invert prose-headings:font-semibold prose-headings:font-mono prose-headings:tracking-tight prose-a:text-instrument prose-code:font-mono">
         <CaseStudy />
       </div>
     </article>

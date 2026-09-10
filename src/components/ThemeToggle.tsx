@@ -41,7 +41,7 @@ export function ThemeToggle() {
       onClick={toggle}
       whileTap={{ scale: 0.97 }}
       aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
-      className="flex h-8 w-8 items-center justify-center rounded-full border border-slate/30 text-slate transition-colors hover:text-instrument focus-visible:outline focus-visible:outline-2 focus-visible:outline-instrument"
+      className="flex h-9 w-9 items-center justify-center border border-slate/35 text-slate transition-colors hover:border-phosphor hover:text-phosphor focus-visible:outline focus-visible:outline-2 focus-visible:outline-phosphor motion-reduce:transition-none"
     >
       {theme === "light" ? (
         <svg viewBox="0 0 24 24" width={15} height={15} fill="none" aria-hidden="true">

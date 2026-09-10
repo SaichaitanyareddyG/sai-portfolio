@@ -33,7 +33,7 @@ export function StackChip({ label }: { label: string }) {
         opacity: dimmed ? 0.4 : 1,
         boxShadow: isHovered ? `0 0 12px 0 color-mix(in srgb, ${color} 45%, transparent)` : "none",
       }}
-      className="flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-xs transition-[opacity,box-shadow,border-color] duration-150 motion-reduce:transition-none"
+      className="flex items-center gap-1.5 rounded-[2px] border px-2 py-0.5 font-mono text-xs transition-[opacity,box-shadow,border-color] duration-150 motion-reduce:transition-none"
     >
       {icon && (
         <svg

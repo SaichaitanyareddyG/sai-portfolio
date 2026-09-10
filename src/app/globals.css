@@ -1,24 +1,35 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-/* Dark ink is now the primary mode (spec-visual-direction-v2.md, supersedes
-   §3 of the original build plan). Light is an explicit, manual toggle —
-   see ThemeToggle — not an OS-preference fallback. */
+/* ─────────────────────────────────────────────────────────────
+   SCRG-OS — terminal/workstation theme.
+   Dark phosphor is primary; light ("paper listing") is a manual
+   toggle only, never an OS-preference fallback.
+   ───────────────────────────────────────────────────────────── */
 :root {
-  --color-paper: #0a0e1a; /* ground */
-  --color-surface: #121829; /* raised cards */
-  --color-graphite: #e8eaf0; /* text */
-  --color-slate: #8a93a8; /* text-dim */
-  --color-instrument: #5ac8e8;
-  --color-signal: #f0924a;
+  --color-paper: #06090c; /* screen ground */
+  --color-surface: #0c1117; /* panel fill */
+  --color-raised: #121a22; /* raised chrome (titlebars, chips) */
+  --color-graphite: #d6e2dc; /* phosphor text */
+  --color-slate: #74858a; /* dim text */
+  --color-instrument: #4fd1c5; /* cyan — links, prompts */
+  --color-phosphor: #56e08a; /* green — ok/success/accent */
+  --color-signal: #f0a93a; /* amber — attention */
+  --color-alert: #f2555a;
 
   --background: var(--color-paper);
   --foreground: var(--color-graphite);
-  --grid-line: rgba(232, 234, 240, 0.035);
-  --grid-line-coarse: rgba(232, 234, 240, 0.018);
+  --grid-line: rgba(214, 226, 220, 0.028);
+  --grid-line-coarse: rgba(214, 226, 220, 0.016);
+  --panel-border: rgba(116, 133, 138, 0.26);
+  --panel-border-strong: rgba(116, 133, 138, 0.45);
 
-  /* Layer taxonomy — same S/~65 L/~65 band across all five so hue is the
-     only variable, the way categorical dataviz palettes work. */
+  /* Screen effects — kept low; realism dies the moment they read as costume. */
+  --scanline-opacity: 0.055;
+  --screen-glow: rgba(86, 224, 138, 0.05);
+  --vignette: rgba(0, 0, 0, 0.55);
+
+  /* Layer taxonomy — one hue per layer, equal S/L so hue is the only variable. */
   --layer-frontend: #38bdf8;
   --layer-backend: #a78bfa;
   --layer-data: #fbbf24;
@@ -30,17 +41,26 @@
 }
 
 :root[data-theme="light"] {
-  --color-paper: #fbfbf9;
-  --color-surface: #f2f1ed;
-  --color-graphite: #1c1d1f;
-  --color-slate: #6b7075;
-  --color-instrument: #1f5f7a;
-  --color-signal: #c8681c;
+  --color-paper: #f7f7f4;
+  --color-surface: #ffffff;
+  --color-raised: #eceae4;
+  --color-graphite: #14181b;
+  --color-slate: #5d6569;
+  --color-instrument: #0f6f78;
+  --color-phosphor: #17794a;
+  --color-signal: #a85f10;
+  --color-alert: #b4272c;
 
   --background: var(--color-paper);
   --foreground: var(--color-graphite);
-  --grid-line: rgba(28, 29, 31, 0.04);
-  --grid-line-coarse: rgba(28, 29, 31, 0.02);
+  --grid-line: rgba(20, 24, 27, 0.045);
+  --grid-line-coarse: rgba(20, 24, 27, 0.022);
+  --panel-border: rgba(20, 24, 27, 0.16);
+  --panel-border-strong: rgba(20, 24, 27, 0.3);
+
+  --scanline-opacity: 0;
+  --screen-glow: transparent;
+  --vignette: transparent;
 }
 
 @theme inline {
@@ -48,53 +68,140 @@
   --color-foreground: var(--foreground);
   --color-paper: var(--color-paper);
   --color-surface: var(--color-surface);
+  --color-raised: var(--color-raised);
   --color-graphite: var(--color-graphite);
   --color-slate: var(--color-slate);
   --color-instrument: var(--color-instrument);
+  --color-phosphor: var(--color-phosphor);
   --color-signal: var(--color-signal);
+  --color-alert: var(--color-alert);
   --color-layer-frontend: var(--layer-frontend);
   --color-layer-backend: var(--layer-backend);
   --color-layer-data: var(--layer-data);
   --color-layer-infra: var(--layer-infra);
   --color-layer-realtime: var(--layer-realtime);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-mono: var(--font-terminal);
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
-  line-height: 1.65;
-
-  /* Instrument grid: register as texture, not pattern — 3-5% max opacity,
-     baked into the line colours above rather than a separate opacity so it
-     can't accidentally get stronger. Vignette fades it toward the edges. */
+  font-family: var(--font-terminal), ui-monospace, SFMono-Regular, Menlo, monospace;
+  line-height: 1.6;
   background-image:
-    radial-gradient(ellipse 80% 60% at 50% 30%, transparent 55%, var(--background) 100%),
+    radial-gradient(ellipse 90% 65% at 50% 22%, var(--screen-glow) 0%, transparent 60%),
+    radial-gradient(ellipse 75% 60% at 50% 35%, transparent 50%, var(--vignette) 100%),
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to right, var(--grid-line-coarse) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line-coarse) 1px, transparent 1px);
   background-size:
     100% 100%,
-    32px 32px,
-    32px 32px,
-    128px 128px,
-    128px 128px;
+    100% 100%,
+    28px 28px,
+    28px 28px,
+    112px 112px,
+    112px 112px;
   background-attachment: fixed;
   transition:
     background-color 300ms var(--ease-in-out),
     color 300ms var(--ease-in-out);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  body {
-    transition: none;
+/* Prose blocks (case studies, about) read better in the sans face. */
+.font-prose {
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* Fixed scanline + glass sheen overlay. Non-interactive, sits above content
+   but below focus rings; disabled entirely in light mode and reduced motion. */
+.crt-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, var(--scanline-opacity)) 0px,
+    rgba(0, 0, 0, var(--scanline-opacity)) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.crt-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.028) 0%,
+    transparent 22%,
+    transparent 100%
+  );
+}
+
+:root[data-theme="light"] .crt-overlay {
+  display: none;
+}
+
+/* Terminal caret. */
+.caret::after {
+  content: "▊";
+  margin-left: 2px;
+  color: var(--color-phosphor);
+  animation: caret-blink 1.05s step-end infinite;
+}
+
+@keyframes caret-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
   }
 }
 
-/* Underline wipes in left-to-right instead of snapping on, 200ms. */
+/* Panel: a framed terminal window region with a label notched into the top rule. */
+.panel {
+  position: relative;
+  border: 1px solid var(--panel-border);
+  background: color-mix(in srgb, var(--color-surface) 72%, transparent);
+  backdrop-filter: blur(2px);
+}
+
+.panel-label {
+  position: absolute;
+  top: 0;
+  left: 1rem;
+  transform: translateY(-50%);
+  padding: 0 0.5rem;
+  background: var(--color-paper);
+  white-space: nowrap;
+}
+
+.panel-meta {
+  position: absolute;
+  top: 0;
+  right: 1rem;
+  transform: translateY(-50%);
+  padding: 0 0.5rem;
+  background: var(--color-paper);
+  white-space: nowrap;
+}
+
+/* Accent text gets a faint phosphor bloom — dark mode only. */
+.glow {
+  text-shadow: 0 0 12px color-mix(in srgb, currentColor 38%, transparent);
+}
+
+:root[data-theme="light"] .glow {
+  text-shadow: none;
+}
+
+/* Underline wipes in left-to-right instead of snapping on. */
 .link-wipe {
   position: relative;
   text-decoration: none;
@@ -115,7 +222,26 @@ body {
 .link-wipe:focus-visible::after {
   transform: scaleX(1);
 }
+
+/* Selection reads as a terminal highlight. */
+::selection {
+  background: color-mix(in srgb, var(--color-phosphor) 30%, transparent);
+  color: var(--color-graphite);
+}
+
+/* Scrollbar as a thin instrument rail. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--panel-border-strong) transparent;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  body {
+    transition: none;
+  }
+  .caret::after {
+    animation: none;
+  }
   .link-wipe::after {
     transition: none;
   }
