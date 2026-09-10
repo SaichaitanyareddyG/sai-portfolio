@@ -14,10 +14,24 @@ const terminalMono = JetBrains_Mono({
   subsets: ["latin"],
 });
 
+const TITLE = "Sai Chaitanya Reddy Ganugapenta — Full-stack engineer";
+const DESCRIPTION =
+  "Full-stack engineer building real-time systems and the data under them. Java/Spring Boot, React/TypeScript, PostgreSQL, AWS. Based in Bangalore.";
+
 export const metadata: Metadata = {
-  title: "Sai Chaitanya Reddy Ganugapenta — Full-stack engineer",
-  description:
-    "Full-stack engineer building real-time systems and the data under them. Java/Spring Boot, React/TypeScript, PostgreSQL.",
+  title: TITLE,
+  description: DESCRIPTION,
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    type: "website",
+    locale: "en_IN",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
 };
 
 export default function RootLayout({
@@ -35,6 +49,12 @@ export default function RootLayout({
       className={`${geistSans.variable} ${terminalMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        {/* Scroll-reveal animations ship as inline opacity:0 in the SSR markup.
+            Without JS that content would never un-hide, so force it visible —
+            a stylesheet !important is the one thing that outranks inline style. */}
+        <noscript>
+          <style>{`[data-reveal],[data-reveal] *{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
         <Script id="theme-init" strategy="beforeInteractive">
           {`try {
             if (localStorage.getItem('theme') === 'light') {

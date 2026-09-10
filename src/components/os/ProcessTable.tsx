@@ -63,6 +63,7 @@ export function ProcessTable({
       </div>
 
       <motion.ul
+        data-reveal
         initial="hidden"
         whileInView="visible"
         viewport={revealViewport}

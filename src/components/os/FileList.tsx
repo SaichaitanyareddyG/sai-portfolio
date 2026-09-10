@@ -12,6 +12,7 @@ export function FileList({ caseStudies }: { caseStudies: CaseStudySummary[] }) {
       <p className="font-mono text-xs text-slate">total {caseStudies.length}</p>
 
       <motion.ul
+        data-reveal
         initial="hidden"
         whileInView="visible"
         viewport={revealViewport}

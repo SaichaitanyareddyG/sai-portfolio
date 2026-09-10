@@ -245,4 +245,9 @@ body {
   .link-wipe::after {
     transition: none;
   }
+  /* Scanlines are static, but they're visual noise of exactly the kind this
+     preference is asking us to drop. */
+  .crt-overlay {
+    display: none;
+  }
 }

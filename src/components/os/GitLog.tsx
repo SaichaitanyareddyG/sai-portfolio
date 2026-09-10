@@ -23,6 +23,7 @@ export function GitLog({ journey }: { journey: JourneyStop[] }) {
 
   return (
     <motion.ol
+      data-reveal
       initial="hidden"
       whileInView="visible"
       viewport={revealViewport}

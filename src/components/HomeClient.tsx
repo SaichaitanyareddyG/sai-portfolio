@@ -9,7 +9,9 @@ import type { Project } from "@/content/projects";
 import type { Place } from "@/content/places";
 import type { CaseStudySummary } from "@/content/case-studies";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
+import { StackChip } from "@/components/StackChip";
 import { LayerChips } from "@/components/layer/LayerChips";
+import { LayerFilterable } from "@/components/layer/LayerFilterable";
 import { ArchitectureTraceWrapper } from "@/components/ArchitectureTraceWrapper";
 import { BootSequence } from "@/components/os/BootSequence";
 import { HeroTerminal } from "@/components/os/HeroTerminal";
@@ -100,6 +102,7 @@ export function HomeClient({
       >
         <Panel id="about" path="about" headingId="about-heading" meta="cat about.md">
           <motion.div
+            data-reveal
             initial="hidden"
             whileInView="visible"
             viewport={revealViewport}
@@ -140,35 +143,69 @@ export function HomeClient({
           <ProcessTable skills={skills} journey={journey} caseStudies={caseStudies} />
         </Panel>
 
-        <Panel id="projects" path="projects" headingId="projects-heading" meta="ls">
-          {projects.length === 0 ? (
-            <p className="mt-3 font-mono text-sm text-slate">
-              <span className="text-slate/60">$</span> ls ~/projects — empty. more soon.
-            </p>
-          ) : (
-            <motion.ul
-              initial="hidden"
-              whileInView="visible"
-              viewport={revealViewport}
-              variants={staggerContainer(70)}
-              className="mt-4 divide-y divide-slate/10"
-            >
-              {projects.map((project) => (
-                <motion.li key={project.name} variants={staggerItem} className="py-3.5">
-                  <h3 className="text-lg font-semibold tracking-tight">{project.name}</h3>
-                  <p className="mt-1 font-prose text-sm text-slate">{project.description}</p>
-                </motion.li>
-              ))}
-            </motion.ul>
-          )}
+        <Panel
+          id="projects"
+          path="projects"
+          headingId="projects-heading"
+          meta={`ls · ${projects.length} entries`}
+        >
+          <motion.ul
+            data-reveal
+            initial="hidden"
+            whileInView="visible"
+            viewport={revealViewport}
+            variants={staggerContainer(70)}
+            className="mt-4 divide-y divide-slate/10"
+          >
+            {projects.map((project) => (
+              <motion.li key={project.name} variants={staggerItem} className="py-5 first:pt-1">
+                <LayerFilterable tags={project.stack}>
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                    <h3 className="text-lg font-semibold tracking-tight">{project.name}</h3>
+                    <p className="font-mono text-xs text-slate">{project.context}</p>
+                  </div>
+                  <p className="mt-2 max-w-[70ch] font-prose text-sm leading-relaxed">
+                    {project.description}
+                  </p>
+                  <ul className="mt-3 flex flex-wrap gap-2">
+                    {project.stack.map((tag) => (
+                      <StackChip key={tag} label={tag} />
+                    ))}
+                  </ul>
+                  {(project.url || project.repo) && (
+                    <div className="mt-3 flex gap-4 font-mono text-sm">
+                      {project.url && (
+                        <a
+                          href={project.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-instrument link-wipe"
+                        >
+                          open →
+                        </a>
+                      )}
+                      {project.repo && (
+                        <a
+                          href={project.repo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-instrument link-wipe"
+                        >
+                          source →
+                        </a>
+                      )}
+                    </div>
+                  )}
+                </LayerFilterable>
+              </motion.li>
+            ))}
+          </motion.ul>
         </Panel>
 
-        <Panel id="places" path="places" headingId="places-heading" meta="ls">
-          {places.length === 0 ? (
-            <p className="mt-3 font-mono text-sm text-slate">
-              <span className="text-slate/60">$</span> ls ~/places — empty. more soon.
-            </p>
-          ) : (
+        {/* Places stays out of the page until there's something in it — an empty
+            section advertises an unfinished site more than it promises one. */}
+        {places.length > 0 && (
+          <Panel id="places" path="places" headingId="places-heading" meta="ls">
             <ul className="mt-4 grid grid-cols-2 gap-3 font-mono text-sm sm:grid-cols-3">
               {places.map((place) => (
                 <li key={place.name}>
@@ -176,11 +213,12 @@ export function HomeClient({
                 </li>
               ))}
             </ul>
-          )}
-        </Panel>
+          </Panel>
+        )}
 
         <Panel id="contact" path="contact" headingId="contact-heading" meta="cat contact.json">
           <motion.div
+            data-reveal
             initial="hidden"
             whileInView="visible"
             viewport={revealViewport}

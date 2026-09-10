@@ -15,6 +15,37 @@ const SECTIONS: Record<string, string> = {
   contact: "contact",
 };
 
+const COMMANDS = [
+  "help",
+  "ls",
+  "cd",
+  "whoami",
+  "uptime",
+  "date",
+  "resume",
+  "mail",
+  "contact",
+  "github",
+  "linkedin",
+  "skills",
+  "work",
+  "journey",
+  "about",
+  "projects",
+  "theme",
+  "clear",
+];
+
+/** Longest string that all candidates start with — what a real shell fills in. */
+function commonPrefix(values: string[]) {
+  if (values.length === 0) return "";
+  return values.reduce((prefix, value) => {
+    let i = 0;
+    while (i < prefix.length && i < value.length && prefix[i] === value[i]) i++;
+    return prefix.slice(0, i);
+  });
+}
+
 const HELP: Line[] = [
   { kind: "out", text: "available commands" },
   { kind: "hint", text: "  ls                list sections" },
@@ -26,6 +57,7 @@ const HELP: Line[] = [
   { kind: "hint", text: "  github | linkedin open profile" },
   { kind: "hint", text: "  theme             toggle phosphor / paper" },
   { kind: "hint", text: "  clear             clear this log" },
+  { kind: "hint", text: "  tab completes · ↑/↓ history" },
 ];
 
 export function TerminalPrompt({
@@ -232,6 +264,23 @@ export function TerminalPrompt({
           value={value}
           onChange={(e) => setValue(e.target.value)}
           onKeyDown={(e) => {
+            if (e.key === "Tab") {
+              e.preventDefault();
+              const parts = value.split(/\s+/);
+              const completingArg = parts.length > 1;
+              const word = parts[parts.length - 1] ?? "";
+              const pool = completingArg
+                ? [...Object.keys(SECTIONS), "resume"]
+                : COMMANDS;
+              const matches = pool.filter((c) => c.startsWith(word.toLowerCase()));
+              if (matches.length === 0) return;
+
+              const completion = matches.length === 1 ? matches[0] : commonPrefix(matches);
+              parts[parts.length - 1] = completion;
+              setValue(parts.join(" ") + (matches.length === 1 ? " " : ""));
+              if (matches.length > 1) push([{ kind: "hint", text: matches.join("  ") }]);
+              return;
+            }
             if (e.key === "Enter") {
               // Handled here rather than via implicit form submission, which
               // browsers skip in some single-field/IME cases.
