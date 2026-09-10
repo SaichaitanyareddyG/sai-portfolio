@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Geist, JetBrains_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
@@ -119,6 +121,11 @@ export default function RootLayout({
         <Nav name={SITE.shortName} />
         {children}
         <Footer name={SITE.name} />
+
+        {/* Cookieless and sampled — no consent banner required. Both no-op
+            outside Vercel, so local dev and other hosts are unaffected. */}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

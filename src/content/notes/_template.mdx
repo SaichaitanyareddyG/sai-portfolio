@@ -1,0 +1,31 @@
+export const metadata = {
+  title: "The title, written as a claim rather than a topic",
+  summary: "One sentence a reader can decide from. This becomes the meta description.",
+  date: "2026-09-10",
+  tags: ["postgres", "latency"],
+};
+
+Open with the concrete situation, not a definition. What was breaking, what
+the numbers were, who was affected.
+
+## What was actually happening
+
+The mechanism. This is the part that proves you understand the system rather
+than having pattern-matched a fix off the internet. Include the measurement
+that told you — a query plan, a flame graph, a p99 before and after.
+
+```sql
+-- Real snippets beat prose. Show the thing.
+explain analyze select ...
+```
+
+## What I changed
+
+The fix, and — more usefully — the fixes you rejected and why. Anyone can
+describe what worked; the reasoning about tradeoffs is the signal.
+
+## What it cost
+
+Where this approach breaks down, what you would do differently at ten times
+the volume, what you are still unsure about. Being honest about limits reads
+as more senior than claiming a clean win.

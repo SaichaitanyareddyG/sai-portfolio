@@ -12,6 +12,7 @@ import { Timeline } from "@/components/sections/Timeline";
 import { SkillsMarquee } from "@/components/sections/SkillsMarquee";
 import { Projects } from "@/components/sections/Projects";
 import { GithubRepos } from "@/components/sections/GithubRepos";
+import { Notes } from "@/components/sections/Notes";
 import { Contact } from "@/components/sections/Contact";
 import { SITE } from "@/content/site";
 import { PersonJsonLd } from "@/components/seo/JsonLd";
@@ -47,6 +48,8 @@ export default function Home() {
       <SkillsMarquee skills={skills} />
 
       <Projects projects={projects} />
+
+      <Notes />
 
       <GithubRepos />
 

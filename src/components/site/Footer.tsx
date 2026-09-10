@@ -5,7 +5,9 @@ export function Footer({ name }: { name: string }) {
         <p>
           © {new Date().getFullYear()} {name}
         </p>
-        <p>Built with Next.js, Three.js and GSAP. No trackers.</p>
+        {/* Said "No trackers" until analytics landed. Cookieless still isn't
+            none, and a false privacy claim is worse than no claim. */}
+        <p>Built with Next.js, Three.js and GSAP. Cookieless analytics, no ads.</p>
       </div>
     </footer>
   );
