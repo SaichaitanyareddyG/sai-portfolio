@@ -1,25 +1,19 @@
-export type GitHubRepo = {
-  name: string;
-  description: string | null;
+export type RepoMeta = {
   url: string;
   homepage: string | null;
-  language: string | null;
   stars: number;
   pushedAt: string;
+  language: string | null;
   topics: string[];
 };
 
 const USER = "SaichaitanyareddyG";
 
 /**
- * Tag a repo with this topic on GitHub and it appears on the site by itself —
- * no code change, no redeploy. Opt-in beats listing everything: nobody needs
- * to see a StackBlitz scratch file next to production work.
+ * Tag a repo with this topic on GitHub and it joins the site by itself — no
+ * code change, no redeploy.
  */
 export const PORTFOLIO_TOPIC = "portfolio";
-
-/** Shown even without the topic, so the section is never empty. */
-const ALWAYS_INCLUDE = new Set(["pushparaj-farms", "cesium-plane", "unravel-challenge-app"]);
 
 type ApiRepo = {
   name: string;
@@ -35,42 +29,57 @@ type ApiRepo = {
   private: boolean;
 };
 
+export type DiscoveredRepo = RepoMeta & { name: string; description: string | null };
+
+type RepoIndex = {
+  byName: Map<string, RepoMeta>;
+  /** Repos opted in via topic that aren't already curated. */
+  discovered: DiscoveredRepo[];
+};
+
 /**
- * Public repos only — the API is called unauthenticated, which is also what a
- * visitor could see. Revalidates hourly, so one fetch serves every request and
- * the 60/hour unauthenticated limit is never a factor.
+ * Public repos only — fetched unauthenticated, which is exactly the set a
+ * visitor could see, so a private repo can never leak onto the page.
+ * Revalidated hourly, so one request serves everyone and the 60/hour
+ * unauthenticated limit never comes into play.
  */
-export async function fetchPortfolioRepos(): Promise<GitHubRepo[]> {
+export async function fetchRepoIndex(curatedNames: string[]): Promise<RepoIndex> {
+  const empty: RepoIndex = { byName: new Map(), discovered: [] };
+
   try {
     const res = await fetch(
       `https://api.github.com/users/${USER}/repos?per_page=100&sort=pushed`,
-      {
-        headers: { Accept: "application/vnd.github+json" },
-        next: { revalidate: 3600 },
-      },
+      { headers: { Accept: "application/vnd.github+json" }, next: { revalidate: 3600 } },
     );
-    if (!res.ok) return [];
+    if (!res.ok) return empty;
 
     const repos = (await res.json()) as ApiRepo[];
+    const curated = new Set(curatedNames);
+    const byName = new Map<string, RepoMeta>();
+    const discovered: DiscoveredRepo[] = [];
 
-    return repos
-      .filter((repo) => !repo.fork && !repo.archived && !repo.private)
-      .filter(
-        (repo) => repo.topics?.includes(PORTFOLIO_TOPIC) || ALWAYS_INCLUDE.has(repo.name),
-      )
-      .map((repo) => ({
-        name: repo.name,
-        description: repo.description,
+    for (const repo of repos) {
+      if (repo.fork || repo.archived || repo.private) continue;
+
+      const meta: RepoMeta = {
         url: repo.html_url,
         homepage: repo.homepage?.trim() ? repo.homepage : null,
-        language: repo.language,
         stars: repo.stargazers_count,
         pushedAt: repo.pushed_at,
+        language: repo.language,
         topics: repo.topics ?? [],
-      }))
-      .sort((a, b) => b.pushedAt.localeCompare(a.pushedAt));
+      };
+      byName.set(repo.name, meta);
+
+      if (!curated.has(repo.name) && repo.topics?.includes(PORTFOLIO_TOPIC)) {
+        discovered.push({ ...meta, name: repo.name, description: repo.description });
+      }
+    }
+
+    discovered.sort((a, b) => b.pushedAt.localeCompare(a.pushedAt));
+    return { byName, discovered };
   } catch {
     // A portfolio must not fail to render because GitHub had a bad minute.
-    return [];
+    return empty;
   }
 }
