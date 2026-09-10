@@ -21,6 +21,7 @@ export const companies: Company[] = [
     wordmark: "HemoCue",
     role: "Senior Software Engineer",
     years: "2025 —",
+    logo: "/logos/hemocue.png",
     url: "https://www.hemocue.com",
   },
   {
@@ -36,6 +37,7 @@ export const companies: Company[] = [
     wordmark: "Hexaware",
     role: "Associate Software Engineer",
     years: "2022",
+    logo: "/logos/hexaware.png",
     url: "https://hexaware.com",
   },
   {
@@ -43,6 +45,7 @@ export const companies: Company[] = [
     wordmark: "Wiley mthree",
     role: "Engineering Intern",
     years: "2022",
+    logo: "/logos/mthree.png",
     url: "https://www.mthree.com",
   },
 ];

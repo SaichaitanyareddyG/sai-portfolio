@@ -85,6 +85,21 @@ export function Timeline({ journey }: { journey: JourneyStop[] }) {
                   ))}
                 </ul>
 
+                {stop.metrics && stop.metrics.length > 0 && (
+                  <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4 border-t border-[var(--hairline)] pt-5">
+                    {stop.metrics.map((metric) => (
+                      <div key={metric.label}>
+                        <dt className="display text-[clamp(1.5rem,3vw,2.2rem)] text-accent">
+                          {metric.value}
+                        </dt>
+                        <dd className="mt-1 max-w-[18ch] text-xs leading-snug text-ash">
+                          {metric.label}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+
                 {stop.stack.length > 0 && (
                   <ul className="mt-5 flex flex-wrap gap-2">
                     {stop.stack.map((tag) => (

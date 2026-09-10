@@ -8,14 +8,8 @@ export type JourneyStop = {
   stack: string[];
   relocation?: boolean;
   caseStudySlug?: string;
-  /** 0–1, drives the waveform spine's deviation at this stop. Starting point, not a fact — tune to taste. */
-  amplitude: number;
-  /** Marks a break in the spine path (used for the Chennai relocation). */
-  discontinuity?: boolean;
-  /** Calendar year this stop concluded — drives the HUD's reduced-motion YEAR snap. Ignored when `current` is true. */
-  endYear: number;
-  /** Marks the ongoing role; the HUD uses today's real date here instead of endYear. */
-  current?: boolean;
+  /** Headline numbers pulled out of the bullets so they actually get read. */
+  metrics?: { value: string; label: string }[];
 };
 
 export const journey: JourneyStop[] = [
@@ -30,8 +24,6 @@ export const journey: JourneyStop[] = [
       "Intermediate, MPC (Maths, Physics, Chemistry), 2016 – 2018.",
     ],
     stack: [],
-    amplitude: 0.15,
-    endYear: 2018,
   },
   {
     id: "ksrm",
@@ -45,8 +37,6 @@ export const journey: JourneyStop[] = [
       "Active member of the college's CODE Club. Built a static plant-nursery site (HTML/CSS/JS) early on, then a final-year Student Result Management System (SRMS) — a web app for the whole engineering college where admins publish results and students view and download their own.",
     ],
     stack: ["Java", "Data Structures", "SQL", "HTML/CSS/JS"],
-    amplitude: 0.3,
-    endYear: 2022,
   },
   {
     id: "wiley-mthree",
@@ -60,8 +50,6 @@ export const journey: JourneyStop[] = [
       "Built small full-stack applications with Node.js and MongoDB to put the training to use.",
     ],
     stack: ["Java", "Spring Boot", "REST APIs", "Node.js", "MongoDB", "JavaScript"],
-    amplitude: 0.35,
-    endYear: 2022,
   },
   {
     id: "hexaware",
@@ -76,9 +64,6 @@ export const journey: JourneyStop[] = [
     ],
     stack: ["Java", "Spring Boot", "PostgreSQL", "Angular", "React", "Node.js", "Microservices"],
     relocation: true,
-    amplitude: 0.5,
-    discontinuity: true,
-    endYear: 2022,
   },
   {
     id: "boeing",
@@ -107,8 +92,11 @@ export const journey: JourneyStop[] = [
       "CI/CD",
     ],
     caseStudySlug: "boeing-telemetry",
-    amplitude: 0.85,
-    endYear: 2025,
+    metrics: [
+      { value: "35%", label: "faster UI under live telemetry" },
+      { value: "40%", label: "cut in app load time" },
+      { value: "20%", label: "less CPU in 3D playback" },
+    ],
   },
   {
     id: "danaher-hemocue",
@@ -123,8 +111,9 @@ export const journey: JourneyStop[] = [
     ],
     stack: ["Java", "Spring Boot", "PostgreSQL", "React", "TypeScript", "AWS Cognito", "AWS Lambda", "CloudWatch", "RBAC"],
     caseStudySlug: "hemocue",
-    amplitude: 1.0,
-    endYear: 2026, // ignored — `current: true` makes the HUD use the real live date instead
-    current: true,
+    metrics: [
+      { value: "30%", label: "lower dashboard query latency" },
+      { value: "4-tier", label: "RBAC across a multi-tenant platform" },
+    ],
   },
 ];

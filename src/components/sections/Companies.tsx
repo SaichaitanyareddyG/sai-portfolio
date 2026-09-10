@@ -4,23 +4,31 @@ import type { SimpleIcon } from "simple-icons";
 import type { Company } from "@/content/companies";
 import { Reveal } from "@/components/motion/Reveal";
 
-/**
- * Every mark renders monochrome at one optical height. That is what lets a
- * real brand SVG sit beside a typographic wordmark without the row looking
- * like a ransom note.
- */
+/** Perceived brightness (ITU-R BT.601) — below this a mark vanishes on black. */
+function isDark(hex: string) {
+  const n = parseInt(hex, 16);
+  const r = (n >> 16) & 255;
+  const g = (n >> 8) & 255;
+  const b = n & 255;
+  return (r * 299 + g * 587 + b * 114) / 1000 < 110;
+}
+
+/** Full brand colour at one shared optical height, lifting slightly on hover. */
+const MARK_CLASS =
+  "h-8 w-auto transition-transform duration-500 group-hover:scale-105 sm:h-9";
+
 function Mark({ company }: { company: Company }) {
   if (company.logo) {
     return (
       <Image
         src={company.logo}
         alt={company.name}
-        width={140}
-        height={30}
+        width={160}
+        height={40}
         // Hand-sized assets in /public: the optimizer refuses SVG without
         // dangerouslyAllowSVG and buys nothing at this scale.
         unoptimized
-        className="h-6 w-auto opacity-75 transition-opacity duration-300 group-hover:opacity-100 sm:h-7"
+        className={`${MARK_CLASS} object-contain`}
       />
     );
   }
@@ -33,7 +41,11 @@ function Mark({ company }: { company: Company }) {
           viewBox="0 0 24 24"
           role="img"
           aria-label={company.name}
-          className="h-6 w-auto fill-chalk/75 transition-colors duration-300 group-hover:fill-chalk sm:h-7"
+          // Brand colour by default; dark marks (Boeing's navy is #1D439C)
+          // would disappear on the near-black ground, and white-on-dark is
+          // what those brands specify for dark backgrounds anyway.
+          className={`${MARK_CLASS} ${isDark(icon.hex) ? "mark-adaptive" : ""}`}
+          style={{ fill: `#${icon.hex}` }}
         >
           <path d={icon.path} />
         </svg>
@@ -59,10 +71,15 @@ export function Companies({ companies }: { companies: Company[] }) {
             {companies.map((company) => {
               const inner = (
                 <>
-                  <span className="flex h-7 items-center sm:h-8">
+                  <span className="flex h-8 items-center sm:h-9">
                     <Mark company={company} />
                   </span>
-                  <span className="mt-3 block text-xs leading-snug text-ash">{company.role}</span>
+                  {/* An abstract mark alone doesn't identify anyone — three
+                      droplets or a pair of braces need the name beside them. */}
+                  <span className="mt-3 block text-base leading-tight tracking-tight text-chalk">
+                    {company.name}
+                  </span>
+                  <span className="mt-1 block text-xs leading-snug text-ash">{company.role}</span>
                   <span className="mt-0.5 block font-mono text-[0.6875rem] text-ash/70">
                     {company.years}
                   </span>

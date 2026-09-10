@@ -161,6 +161,12 @@ body {
   transform: scaleX(1);
 }
 
+/* Brand marks too dark to read on the near-black ground render as chalk in
+   dark mode, and keep their real colour on paper. */
+:root:not([data-theme="light"]) .mark-adaptive {
+  fill: var(--color-chalk) !important;
+}
+
 ::selection {
   background: color-mix(in srgb, var(--color-accent) 34%, transparent);
   color: var(--color-chalk);
