@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { caseStudies } from "@/content/case-studies";
 import { Tag } from "@/components/ui/Tag";
+import { CaseStudyJsonLd } from "@/components/seo/JsonLd";
 
 export function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.slug }));
@@ -19,8 +20,15 @@ export async function generateMetadata({
   const summary = caseStudies.find((c) => c.slug === slug);
   if (!summary) return {};
   return {
-    title: `${summary.title} — ${summary.org}`,
+    title: summary.title,
     description: summary.summary,
+    alternates: { canonical: `/work/${slug}` },
+    openGraph: {
+      title: `${summary.title} — ${summary.org}`,
+      description: summary.summary,
+      type: "article",
+      url: `/work/${slug}`,
+    },
   };
 }
 
@@ -49,6 +57,12 @@ export default async function CaseStudyPage({
 
   return (
     <main id="main-content" className="mx-auto w-full max-w-4xl px-5 pb-28 pt-28 sm:px-8">
+      <CaseStudyJsonLd
+        title={summary.title}
+        description={summary.summary}
+        slug={summary.slug}
+        org={summary.org}
+      />
       <Link href="/#work" className="text-sm text-ash link-wipe">
         ← Back to work
       </Link>

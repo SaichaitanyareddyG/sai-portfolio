@@ -65,7 +65,7 @@ export function Companies({ companies }: { companies: Company[] }) {
     <section className="border-y border-[var(--hairline)]">
       <div className="mx-auto w-full max-w-[110rem] px-5 py-14 sm:px-8 sm:py-16 lg:px-14">
         <Reveal>
-          <p className="eyebrow">Where I&rsquo;ve worked</p>
+          <h2 className="eyebrow">Where I&rsquo;ve worked</h2>
 
           <ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-9 sm:gap-y-10 lg:grid-cols-4">
             {companies.map((company) => {

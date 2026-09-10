@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Geist, JetBrains_Mono } from "next/font/google";
 import { Nav } from "@/components/site/Nav";
@@ -28,19 +28,55 @@ const siteUrl =
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: TITLE,
+  title: {
+    default: TITLE,
+    // Sub-pages set only their own name; this keeps the identity attached.
+    template: `%s — ${SITE.name}`,
+  },
   description: SITE.role,
+  applicationName: SITE.name,
+  authors: [{ name: SITE.name, url: SITE.github }],
+  creator: SITE.name,
+  keywords: [
+    "full-stack engineer",
+    "Java",
+    "Spring Boot",
+    "React",
+    "TypeScript",
+    "PostgreSQL",
+    "AWS",
+    "real-time systems",
+    "Bangalore",
+    SITE.name,
+  ],
+  alternates: { canonical: "/" },
   openGraph: {
     title: TITLE,
     description: SITE.role,
-    type: "website",
+    type: "profile",
     locale: "en_IN",
+    siteName: SITE.name,
+    url: siteUrl,
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: SITE.role,
   },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
+  },
+};
+
+export const viewport: Viewport = {
+  // Matches --color-void so mobile browser chrome doesn't clash with the page.
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#08090b" },
+    { media: "(prefers-color-scheme: light)", color: "#f4f2ee" },
+  ],
+  colorScheme: "dark light",
 };
 
 export default function RootLayout({

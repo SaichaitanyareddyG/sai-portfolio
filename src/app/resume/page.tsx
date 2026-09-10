@@ -10,7 +10,8 @@ import {
 } from "@/content/resume";
 
 export const metadata: Metadata = {
-  title: `Résumé — ${resumeMeta.name}`,
+  title: "Résumé",
+  alternates: { canonical: "/resume" },
   description: summary,
 };
 
